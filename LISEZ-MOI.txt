@@ -1,0 +1,13 @@
+=== S.L.I.P. — PACK APK ANDROID PRÊT À COMPILER ===
+
+Ce projet embarque SLIP-equipes-v4_6.html via WebViewAssetLoader (HTTPS interne Android),
+ce qui débloque nativement la caméra arrière et garde l'écran allumé pendant les parties.
+
+MÉTHODE SANS RIEN INSTALLER SUR TON PC (3 CLICS) :
+1. Crée un dépôt gratuit sur https://github.com (ex: slip-darts) et glisse-dépose tout le contenu de ce ZIP dedans.
+2. Va dans l'onglet "Actions" du dépôt GitHub -> clique sur "Build SLIP APK" -> "Run workflow".
+3. Au bout de ~2 minutes, télécharge "SLIP-Darts-APK" en bas de la page et installe app-debug.apk sur ton téléphone.
+
+POUR LA TV SAMSUNG TIZEN :
+- Option 1 (Meilleure qualité) : Ouvre le navigateur Internet de la TV Samsung sur ton fichier HTML avec ?tv=1 à la fin.
+- Option 2 (Miroir direct avec image cible) : Active Smart View sur ton téléphone Android vers la TV Samsung.
