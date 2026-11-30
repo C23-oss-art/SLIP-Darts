@@ -23,8 +23,9 @@ jobs:
         run: |
           yes | sdkmanager --sdk_root=$ANDROID_HOME --licenses || true
 
-      - name: Scaffold minimal Android WebView project
+      - name: Scaffold lightweight Android WebView project
         run: |
+          rm -rf app build.gradle settings.gradle gradlew gradlew.bat gradle
           mkdir -p app/src/main/java/com/slip/darts app/src/main/res/values
           cat << 'EOF' > settings.gradle
           rootProject.name = "SLIP-Darts"
@@ -63,14 +64,6 @@ jobs:
               versionCode 1
               versionName "1.0"
             }
-            buildTypes {
-              debug {
-                debuggable true
-              }
-            }
-          }
-          dependencies {
-            implementation "androidx.appcompat:appcompat:1.7.0"
           }
           EOF
 
@@ -80,7 +73,7 @@ jobs:
             <application
               android:label="SLIP Darts"
               android:usesCleartextTraffic="true"
-              android:theme="@style/Theme.AppCompat.NoActionBar">
+              android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
               <activity
                 android:name=".MainActivity"
                 android:exported="true">
@@ -102,13 +95,13 @@ jobs:
           cat << 'EOF' > app/src/main/java/com/slip/darts/MainActivity.java
           package com.slip.darts;
 
+          import android.app.Activity;
           import android.os.Bundle;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
-          import androidx.appcompat.app.AppCompatActivity;
 
-          public class MainActivity extends AppCompatActivity {
+          public class MainActivity extends Activity {
             @Override
             protected void onCreate(Bundle savedInstanceState) {
               super.onCreate(savedInstanceState);
@@ -127,7 +120,7 @@ jobs:
           chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: ./gradlew assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
