@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>SLIP-Darts</title>
+<meta name="theme-color" content="#0b101b">
+<title>SLIP-Darts PWA</title>
 <style>
   :root {
     --bg: #0b101b;
@@ -13,54 +14,41 @@
     --muted: #8fa4c7;
     --accent: #2563eb;
     --accent-2: #eab308;
+    --ok: #16a34a;
+    --danger: #dc2626;
     --border: rgba(148, 163, 184, 0.24);
   }
-  * {
-    box-sizing: border-box;
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: rgba(37, 99, 235, 0.25);
-  }
+  * { box-sizing: border-box; touch-action: manipulation; -webkit-tap-highlight-color: rgba(37,99,235,0.25); }
   html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--bg);
-    color: var(--text);
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    min-height: 100vh;
-    padding-bottom: 84px;
+    min-height: 100vh; padding-bottom: 84px;
   }
   .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 16px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 20;
   }
   .brand-left { display: flex; align-items: center; gap: 10px; }
   .brand-logo {
-    width: 38px; height: 38px; border-radius: 10px;
-    background: var(--surface-2); border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; border-radius: 10px; background: var(--surface-2);
+    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
     font-weight: 800; font-size: 13px; color: var(--accent-2); overflow: hidden;
   }
   .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
   .brand-title { font-size: 17px; font-weight: 800; }
   .brand-sub { font-size: 12px; color: var(--muted); }
   .badge {
-    font-size: 11px; padding: 3px 8px; border-radius: 999px;
-    background: var(--surface-2); border: 1px solid var(--border); color: var(--accent-2); font-weight: 700;
+    font-size: 11px; padding: 3px 8px; border-radius: 999px; background: var(--surface-2);
+    border: 1px solid var(--border); color: var(--accent-2); font-weight: 700;
   }
-  .container { max-width: 720px; margin: 0 auto; padding: 14px 16px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 14px 16px; }
   .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
   .mode-pill {
     background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-    padding: 12px 8px; font-size: 14px; font-weight: 700; color: var(--text); cursor: pointer;
+    padding: 11px 8px; font-size: 13px; font-weight: 700; color: var(--text); cursor: pointer;
   }
-  .mode-pill.active { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .mode-pill.active { background: var(--ok); border-color: var(--ok); color: #fff; }
   .config-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .config-box {
     background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
@@ -68,19 +56,19 @@
   }
   .config-box-title { font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
   .config-val-btn {
-    width: 100%; padding: 11px 8px; border-radius: 9px; border: none;
-    font-size: 14px; font-weight: 800; color: #fff; background: #16a34a; cursor: pointer;
+    width: 100%; padding: 10px 8px; border-radius: 9px; border: none;
+    font-size: 13px; font-weight: 800; color: #fff; background: var(--ok); cursor: pointer;
   }
-  .config-val-btn.alt { background: #dc2626; }
+  .config-val-btn.alt { background: var(--accent); }
   .other-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
   .other-btn {
-    padding: 11px 8px; border-radius: 9px; border: 1px solid var(--border);
+    padding: 10px 8px; border-radius: 9px; border: 1px solid var(--border);
     background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer;
   }
-  .other-btn.active { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .other-btn.active { background: var(--ok); border-color: var(--ok); color: #fff; }
   .btn-start {
     width: 100%; padding: 15px; font-size: 16px; font-weight: 800; letter-spacing: 0.05em;
-    background: #dc2626; color: #fff; border: none; border-radius: 12px; cursor: pointer; margin: 12px 0 14px;
+    background: var(--danger); color: #fff; border: none; border-radius: 12px; cursor: pointer; margin: 12px 0 14px;
   }
   .card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
@@ -94,7 +82,7 @@
   .section-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
   .selected-list { display: flex; flex-direction: column; gap: 8px; }
   .selected-item {
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
     background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
     padding: 10px 12px; font-weight: 700;
   }
@@ -104,7 +92,7 @@
   }
   .btn-primary { background: var(--accent); border-color: transparent; color: #fff; }
   .btn-sm { padding: 7px 11px; font-size: 12px; }
-  .btn-danger { background: rgba(220, 38, 38, 0.2); border-color: rgba(220, 38, 38, 0.5); color: #fca5a5; }
+  .btn-danger { background: rgba(220,38,38,0.2); border-color: rgba(220,38,38,0.5); color: #fca5a5; }
   .row-gap { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .mt-1 { margin-top: 8px; }
   .mt-2 { margin-top: 14px; }
@@ -113,10 +101,10 @@
     background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
     border-radius: 9px; padding: 10px 12px; font-size: 14px; width: 100%;
   }
-  .players-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .players-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
   .player-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
   .player-card.active { border-color: var(--accent-2); box-shadow: 0 0 0 2px var(--accent-2); }
-  .player-score { font-size: 28px; font-weight: 900; margin: 6px 0; }
+  .player-score { font-size: 26px; font-weight: 900; margin: 4px 0; }
   .mult-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
   .mult-btn { padding: 10px; font-weight: 800; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
   .mult-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -138,11 +126,14 @@
   }
   .nav-item.active { color: var(--accent); }
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none;
+    position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none;
     align-items: center; justify-content: center; padding: 16px; z-index: 60;
   }
   .modal-backdrop.open { display: flex; }
   .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; width: 100%; max-width: 420px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+  th, td { border: 1px solid var(--border); padding: 5px; text-align: center; }
+  th { background: var(--surface-2); color: var(--muted); }
 </style>
 </head>
 <body>
@@ -166,21 +157,21 @@
     <div id="topLogo" class="brand-logo">SL</div>
     <div>
       <div id="topTitle" class="brand-title">S.L.I.P.</div>
-      <div id="topSub" class="brand-sub">Pommiers-Moulons</div>
+      <div id="topSub" class="brand-sub">PWA Fléchettes</div>
     </div>
   </div>
-  <span id="statusBadge" class="badge">PRÊT</span>
+  <span id="statusBadge" class="badge">PWA PRÊT</span>
 </header>
 
 <main class="container">
   <section id="tab-home" class="tab-panel">
     <div class="mode-tabs">
-      <button type="button" id="btn-X01" class="mode-pill active" onclick="setGroup(&quot;X01&quot;)">X01</button>
-      <button type="button" id="btn-CRICKET" class="mode-pill" onclick="setGroup(&quot;CRICKET&quot;)">Cricket</button>
-      <button type="button" id="btn-OTHER" class="mode-pill" onclick="setGroup(&quot;OTHER&quot;)">Autres jeux</button>
+      <button type="button" id="btn-X01" class="mode-pill active" onclick="setGroup('X01')">X01</button>
+      <button type="button" id="btn-CRICKET" class="mode-pill" onclick="setGroup('CRICKET')">Cricket</button>
+      <button type="button" id="btn-OTHER" class="mode-pill" onclick="setGroup('OTHER')">Autres jeux</button>
     </div>
     <div id="homeConfigGrid" class="config-grid"></div>
-    <button type="button" class="btn-start" onclick="startGame()">DÉBUT</button>
+    <button type="button" class="btn-start" onclick="startGame()">DÉMARRER LA PARTIE</button>
     <div class="card">
       <div class="players-toolbar">
         <label class="checkbox-row">
@@ -192,7 +183,7 @@
           <button type="button" class="btn btn-sm btn-primary" onclick="openPicker()">+ Ajouter</button>
         </div>
       </div>
-      <div class="section-label">Joueurs</div>
+      <div class="section-label">Joueurs sélectionnés</div>
       <div id="homeSelectedPlayers" class="selected-list"></div>
     </div>
   </section>
@@ -204,10 +195,11 @@
           <div id="gameTitle" style="font-weight:800;font-size:16px;">Partie</div>
           <div id="gameInfo" class="muted">En cours</div>
         </div>
-        <button type="button" class="btn btn-sm btn-danger" onclick="quitGame()">Quitter</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="quitGame()">Terminer / Quitter</button>
       </div>
     </div>
     <div id="gameBoard" class="players-board"></div>
+    <div id="modeExtraBox"></div>
     <div class="card">
       <div class="mult-row">
         <button type="button" id="m1" class="mult-btn active" onclick="setMult(1)">Simple (x1)</button>
@@ -239,14 +231,14 @@
 
   <section id="tab-stats" class="tab-panel" style="display:none;">
     <div class="card">
-      <div class="section-label">Statistiques</div>
+      <div class="section-label">Statistiques détaillées (Moy. 3 flèches &amp; Premiers 9 darts)</div>
       <div id="statsBox" class="muted">Aucune partie terminée pour le moment.</div>
     </div>
   </section>
 
   <section id="tab-history" class="tab-panel" style="display:none;">
     <div class="card">
-      <div class="section-label">Tous les jeux disponibles</div>
+      <div class="section-label">Modes disponibles</div>
       <div id="allModesBox" class="other-grid" style="margin-bottom:14px;"></div>
       <div class="section-label">Historique des parties</div>
       <div id="historyBox" class="muted">Aucune partie enregistrée.</div>
@@ -255,7 +247,7 @@
 
   <section id="tab-settings" class="tab-panel" style="display:none;">
     <div class="card">
-      <div class="section-label">Identité</div>
+      <div class="section-label">Identité &amp; PWA</div>
       <label class="muted">Nom</label>
       <input type="text" id="setTitle" class="mt-1">
       <label class="muted mt-2" style="display:block;">Sous-titre</label>
@@ -263,23 +255,23 @@
       <label class="muted mt-2" style="display:block;">Logo</label>
       <div class="row-gap mt-1">
         <div id="setLogo" class="brand-logo">SL</div>
-        <button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById(&quot;logoFile&quot;).click()">Choisir</button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById('logoFile').click()">Choisir</button>
         <input type="file" id="logoFile" accept="image/*" style="display:none;">
       </div>
       <button type="button" class="btn btn-primary mt-2" onclick="saveBrand()">Enregistrer</button>
     </div>
     <div class="card">
-      <div class="section-label">Voix &amp; Règles</div>
+      <div class="section-label">Règles &amp; Options</div>
       <div class="switch-row">
         <span>Annonce vocale FR</span>
         <input type="checkbox" id="voiceCheck" onchange="savePrefs()">
       </div>
       <div class="switch-row">
-        <span>Autokill (Killer +3 / -3)</span>
+        <span>Killer autokill</span>
         <input type="checkbox" id="autokillCheck" onchange="savePrefs()">
       </div>
       <div class="switch-row">
-        <span>Afficher le badge TV</span>
+        <span>Afficher le badge PWA</span>
         <input type="checkbox" id="tvBadgeCheck" onchange="savePrefs()">
       </div>
     </div>
@@ -291,47 +283,45 @@
 </main>
 
 <nav class="bottom-nav">
-  <button type="button" id="nav-home" class="nav-item active" onclick="showTab(&quot;home&quot;)"><span>🏠</span><span>Début</span></button>
-  <button type="button" id="nav-players" class="nav-item" onclick="showTab(&quot;players&quot;)"><span>👥</span><span>Joueurs</span></button>
-  <button type="button" id="nav-stats" class="nav-item" onclick="showTab(&quot;stats&quot;)"><span>📊</span><span>Statistiques</span></button>
-  <button type="button" id="nav-history" class="nav-item" onclick="showTab(&quot;history&quot;)"><span>🕒</span><span>Tous les jeux</span></button>
-  <button type="button" id="nav-settings" class="nav-item" onclick="showTab(&quot;settings&quot;)"><span>⚙️</span><span>Réglages</span></button>
+  <button type="button" id="nav-home" class="nav-item active" onclick="showTab('home')"><span>🏠</span><span>Accueil</span></button>
+  <button type="button" id="nav-players" class="nav-item" onclick="showTab('players')"><span>👥</span><span>Joueurs</span></button>
+  <button type="button" id="nav-stats" class="nav-item" onclick="showTab('stats')"><span>📊</span><span>Stats</span></button>
+  <button type="button" id="nav-history" class="nav-item" onclick="showTab('history')"><span>🕒</span><span>Historique</span></button>
+  <button type="button" id="nav-settings" class="nav-item" onclick="showTab('settings')"><span>⚙️</span><span>Réglages</span></button>
 </nav>
 
 <script>
 (function() {
-  var KEY = "slip_darts_v39_state";
+  var KEY = 'slip_darts_pwa_v1';
   var MODES = {
-    KILLER: "Killer (+3 / -3)",
-    MOULIN: "Le Moulin",
-    TRESOR: "Chasse au Trésor",
-    SHANGHAI: "Shanghai",
-    BOBS27: "Bob's 27",
-    HALVE: "Halve It",
-    CLOCK: "Tour de l'horloge",
-    HIGH: "High Score"
+    CRICKET: 'Cricket',
+    KILLER: 'Killer',
+    SHANGHAI: 'Shanghai',
+    BOBS27: "Bob's 27"
   };
-  var MODE_KEYS = Object.keys(MODES);
-  var PTS_LIST = ["301", "501", "701"];
+  var MODE_KEYS = ['CRICKET', 'KILLER', 'SHANGHAI', 'BOBS27'];
+  var PTS_LIST = ['301', '501', '701'];
+  var IN_MODES = ['Straight In', 'Double In'];
+  var OUT_MODES = ['Straight Out', 'Double Out', 'Master Out'];
+  var CRICKET_NUMS = [15, 16, 17, 18, 19, 20, 25];
 
   function defaultState() {
     return {
-      brand: { title: "S.L.I.P.", subtitle: "Pommiers-Moulons", logo: "" },
+      brand: { title: 'S.L.I.P.', subtitle: 'PWA Fléchettes', logo: '' },
       prefs: { voice: true, autokill: false, showTvBadge: true },
       cfg: {
-        group: "X01",
-        pts: "501",
-        checkout: "Straight",
-        sets: 1,
-        legs: 1,
-        other: "KILLER",
+        group: 'X01',
+        pts: '501',
+        doubleIn: false,
+        outMode: 'Double Out',
+        other: 'KILLER',
         random: false,
         players: [
-          { name: "Joueur 1", bot: false },
-          { name: "Joueur 2", bot: false }
+          { name: 'Joueur 1', bot: false },
+          { name: 'Joueur 2', bot: false }
         ]
       },
-      roster: [{ name: "Joueur 1" }, { name: "Joueur 2" }],
+      roster: [{ name: 'Joueur 1' }, { name: 'Joueur 2' }],
       history: [],
       stats: {},
       match: null
@@ -340,18 +330,18 @@
 
   var state = defaultState();
   try {
-    var rawStorage = (typeof window !== "undefined" && window.localStorage) ? window.localStorage.getItem(KEY) : null;
-    var saved = rawStorage ? JSON.parse(rawStorage) : null;
-    if (saved && typeof saved === "object") {
+    var raw = (typeof window !== 'undefined' && window.localStorage) ? window.localStorage.getItem(KEY) : null;
+    var saved = raw ? JSON.parse(raw) : null;
+    if (saved && typeof saved === 'object') {
       state.brand = Object.assign(state.brand, saved.brand || {});
       state.prefs = Object.assign(state.prefs, saved.prefs || {});
       state.cfg = Object.assign(state.cfg, saved.cfg || {});
       if (!Array.isArray(state.cfg.players) || !state.cfg.players.length) {
-        state.cfg.players = [{ name: "Joueur 1", bot: false }, { name: "Joueur 2", bot: false }];
+        state.cfg.players = [{ name: 'Joueur 1', bot: false }, { name: 'Joueur 2', bot: false }];
       }
       if (Array.isArray(saved.roster) && saved.roster.length) state.roster = saved.roster;
       if (Array.isArray(saved.history)) state.history = saved.history;
-      if (saved.stats && typeof saved.stats === "object") state.stats = saved.stats;
+      if (saved.stats && typeof saved.stats === 'object') state.stats = saved.stats;
     }
   } catch (e) {}
 
@@ -359,7 +349,7 @@
 
   function persist() {
     try {
-      if (typeof window !== "undefined" && window.localStorage) {
+      if (typeof window !== 'undefined' && window.localStorage) {
         window.localStorage.setItem(KEY, JSON.stringify(state));
       }
     } catch (e) {}
@@ -368,74 +358,81 @@
   function say(t) {
     if (!state.prefs.voice || !t) return;
     try {
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         window.speechSynthesis.cancel();
         var u = new SpeechSynthesisUtterance(String(t));
-        u.lang = "fr-FR";
+        u.lang = 'fr-FR';
         window.speechSynthesis.speak(u);
       }
     } catch (e) {}
   }
 
+  function initPwa() {
+    try {
+      if (typeof document === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined') return;
+      var manifest = {
+        name: state.brand.title || 'SLIP-Darts',
+        short_name: 'SLIP-Darts',
+        display: 'standalone',
+        background_color: '#0b101b',
+        theme_color: '#0b101b',
+        start_url: './'
+      };
+      var mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      var mLink = document.createElement('link');
+      mLink.rel = 'manifest';
+      mLink.href = URL.createObjectURL(mBlob);
+      document.head.appendChild(mLink);
+      if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+        var swCode = "self.addEventListener('install',e=>{self.skipWaiting();});self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));});";
+        var swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(function() {});
+      }
+    } catch (e) {}
+  }
+
   window.showTab = function(name) {
-    var panels = document.querySelectorAll(".tab-panel");
-    for (var i = 0; i < panels.length; i++) panels[i].style.display = "none";
-    var navs = document.querySelectorAll(".nav-item");
-    for (var j = 0; j < navs.length; j++) navs[j].classList.remove("active");
-    var p = document.getElementById("tab-" + name);
-    if (p) p.style.display = "";
-    var n = document.getElementById("nav-" + name);
-    if (n) n.classList.add("active");
-    if (name === "players") renderRoster();
-    if (name === "stats") renderStats();
-    if (name === "history") renderHistory();
-    if (name === "settings") syncSettings();
+    var panels = document.querySelectorAll('.tab-panel');
+    for (var i = 0; i < panels.length; i++) panels[i].style.display = 'none';
+    var navs = document.querySelectorAll('.nav-item');
+    for (var j = 0; j < navs.length; j++) navs[j].classList.remove('active');
+    var p = document.getElementById('tab-' + name);
+    if (p) p.style.display = '';
+    var n = document.getElementById('nav-' + name);
+    if (n) n.classList.add('active');
+    if (name === 'players') renderRoster();
+    if (name === 'stats') renderStats();
+    if (name === 'history') renderHistory();
+    if (name === 'settings') syncSettings();
   };
 
   window.setGroup = function(g) {
     state.cfg.group = g;
-    persist();
-    renderHome();
+    persist(); renderHome();
   };
-
   window.cyclePts = function() {
     state.cfg.pts = PTS_LIST[(PTS_LIST.indexOf(state.cfg.pts) + 1) % PTS_LIST.length];
     persist(); renderHome();
   };
-  window.cycleCo = function() {
-    state.cfg.checkout = state.cfg.checkout === "Straight" ? "Double" : "Straight";
+  window.cycleDoubleIn = function() {
+    state.cfg.doubleIn = !state.cfg.doubleIn;
     persist(); renderHome();
   };
-  window.cycleSets = function() {
-    state.cfg.sets = state.cfg.sets >= 5 ? 1 : state.cfg.sets + 1;
-    persist(); renderHome();
-  };
-  window.cycleLegs = function() {
-    state.cfg.legs = state.cfg.legs >= 5 ? 1 : state.cfg.legs + 1;
+  window.cycleOutMode = function() {
+    var idx = OUT_MODES.indexOf(state.cfg.outMode);
+    state.cfg.outMode = OUT_MODES[(idx + 1) % OUT_MODES.length];
     persist(); renderHome();
   };
   window.pickOther = function(k) {
-    state.cfg.group = "OTHER";
+    state.cfg.group = 'OTHER';
     state.cfg.other = k;
     persist(); renderHome();
   };
 
   function renderHome() {
-    document.getElementById("btn-X01").classList.toggle("active", state.cfg.group === "X01");
-    document.getElementById("btn-CRICKET").classList.toggle("active", state.cfg.group === "CRICKET");
-    document.getElementById("btn-OTHER").classList.toggle("active", state.cfg.group === "OTHER");
+    document.getElementById('btn-X01').classList.toggle('active', state.cfg.group === 'X01');
+    document.getElementById('btn-CRICKET').classList.toggle('active', state.cfg.group === 'CRICKET');
+    document.getElementById('btn-OTHER').classList.toggle('active', state.cfg.group === 'OTHER');
 
-    var grid = document.getElementById("homeConfigGrid");
-    if (state.cfg.group === "X01") {
-      grid.innerHTML =
-        "<div class="config-box"><div class="config-box-title">Points</div><button type="button" class="config-val-btn" onclick="cyclePts()">" + state.cfg.pts + "</button></div>" +
-        "<div class="config-box"><div class="config-box-title">Check-Out</div><button type="button" class="config-val-btn " + (state.cfg.checkout === "Double" ? "alt" : "") + "" onclick="cycleCo()">" + state.cfg.checkout + "</button></div>" +
-        "<div class="config-box"><div class="config-box-title">Sets</div><button type="button" class="config-val-btn" onclick="cycleSets()">" + state.cfg.sets + "</button></div>" +
-        "<div class="config-box"><div class="config-box-title">Legs</div><button type="button" class="config-val-btn" onclick="cycleLegs()">" + state.cfg.legs + "</button></div>";
-    } else if (state.cfg.group === "CRICKET") {
-      grid.innerHTML =
-        "<div class="config-box"><div class="config-box-title">Mode</div><button type="button" class="config-val-btn">Standard</button></div>" +
-        "<div class="config-box"><div class="config-box-title">Sets</div><button type="button" class="config-val-btn" onclick="cycleSets()">" + state.cfg.sets + "</button></div>";
-    } else {
-      var btns = MODE_KEYS.map(function(k) {
-        return "<button type="button" class="other-btn " 
+    var grid = document.getElementById('homeConfigGrid');
+    if (state.cfg.group === 'X01')
