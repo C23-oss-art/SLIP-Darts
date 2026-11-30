@@ -24,9 +24,6 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Prepare Capacitor WebView project
         run: |
           mkdir -p android-wrapper/www
@@ -74,6 +71,9 @@ jobs:
           EOF
 
       - name: Build debug APK
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
         run: |
           cd android-wrapper/android
           chmod +x gradlew
@@ -84,3 +84,4 @@ jobs:
         with:
           name: SLIP-Darts-v30-APK
           path: android-wrapper/android/app/build/outputs/apk/debug/app-debug.apk
+          
