@@ -23,8 +23,108 @@ jobs:
         run: |
           yes | sdkmanager --sdk_root=$ANDROID_HOME --licenses || true
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+      - name: Scaffold minimal Android WebView project
+        run: |
+          mkdir -p app/src/main/java/com/slip/darts app/src/main/res/values gradle/wrapper
+          cat << 'EOF' > settings.gradle
+          rootProject.name = "SLIP-Darts"
+          include(":app")
+          EOF
+
+          cat << 'EOF' > build.gradle
+          buildscript {
+            repositories {
+              google()
+              mavenCentral()
+            }
+            dependencies {
+              classpath "com.android.tools.build:gradle:8.5.2"
+            }
+          }
+          allprojects {
+            repositories {
+              google()
+              mavenCentral()
+            }
+          }
+          EOF
+
+          cat << 'EOF' > app/build.gradle
+          plugins {
+            id "com.android.application"
+          }
+          android {
+            namespace "com.slip.darts"
+            compileSdk 34
+            defaultConfig {
+              applicationId "com.slip.darts"
+              minSdk 23
+              targetSdk 34
+              versionCode 1
+              versionName "1.0"
+            }
+            buildTypes {
+              debug {
+                debuggable true
+              }
+            }
+          }
+          dependencies {
+            implementation "androidx.appcompat:appcompat:1.7.0"
+          }
+          EOF
+
+          cat << 'EOF' > app/src/main/AndroidManifest.xml
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.INTERNET" />
+            <application
+              android:label="SLIP Darts"
+              android:usesCleartextTraffic="true"
+              android:theme="@style/Theme.AppCompat.NoActionBar">
+              <activity
+                android:name=".MainActivity"
+                android:exported="true">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN" />
+                  <category android:name="android.intent.category.LAUNCHER" />
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          EOF
+
+          cat << 'EOF' > app/src/main/res/values/strings.xml
+          <resources>
+            <string name="app_name">SLIP Darts</string>
+          </resources>
+          EOF
+
+          cat << 'EOF' > app/src/main/java/com/slip/darts/MainActivity.java
+          package com.slip.darts;
+
+          import android.os.Bundle;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+          import androidx.appcompat.app.AppCompatActivity;
+
+          public class MainActivity extends AppCompatActivity {
+            @Override
+            protected void onCreate(Bundle savedInstanceState) {
+              super.onCreate(savedInstanceState);
+              WebView webView = new WebView(this);
+              setContentView(webView);
+              WebSettings settings = webView.getSettings();
+              settings.setJavaScriptEnabled(true);
+              settings.setDomStorageEnabled(true);
+              webView.setWebViewClient(new WebViewClient());
+              webView.loadUrl("https://c23-oss-art.github.io/SLIP-Darts/");
+            }
+          }
+          EOF
+
+          gradle wrapper --gradle-version 8.7 --distribution-type all
+          chmod +x gradlew
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug
