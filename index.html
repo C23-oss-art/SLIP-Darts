@@ -6,15 +6,15 @@
 <meta name="theme-color" content="#070b14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>SLIP-Darts Studio — Refonte PWA</title>
+<title>SLIP-Darts Studio</title>
 <style>
   :root {
     --bg: #070b14;
     --surface: #0e1525;
     --surface-2: #152038;
-    --surface-3: #1d2c4d;
+    --surface-3: #1d2d4e;
     --text: #f8fafc;
-    --text-muted: #94a3b8;
+    --muted: #94a3b8;
     --primary: #3b82f6;
     --primary-soft: rgba(59, 130, 246, 0.16);
     --success: #10b981;
@@ -43,11 +43,11 @@
     color: var(--text);
     font-family: var(--font);
     min-height: 100vh;
-    padding-bottom: 84px;
+    padding-bottom: 86px;
     overflow-x: hidden;
   }
 
-  /* HEADER */
+  /* TOP HEADER */
   .app-header {
     position: sticky;
     top: 0;
@@ -57,7 +57,7 @@
     justify-content: space-between;
     gap: 10px;
     padding: 12px 16px;
-    background: rgba(14, 21, 37, 0.92);
+    background: rgba(14, 21, 37, 0.94);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
   }
@@ -101,7 +101,7 @@
 
   .brand-tagline {
     font-size: 12px;
-    color: var(--text-muted);
+    color: var(--muted);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -126,7 +126,7 @@
     border-color: rgba(16, 185, 129, 0.35);
   }
 
-  /* MAIN LAYOUT */
+  /* CONTAINER & PANELS */
   .app-main {
     max-width: 820px;
     margin: 0 auto;
@@ -146,7 +146,7 @@
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--muted);
     margin-bottom: 10px;
   }
 
@@ -167,9 +167,9 @@
   .mt-8 { margin-top: 8px; }
   .mt-12 { margin-top: 12px; }
   .mt-16 { margin-top: 16px; }
-  .muted { color: var(--text-muted); font-size: 13px; }
+  .muted { color: var(--muted); font-size: 13px; }
 
-  /* BUTTONS & FORM CONTROLS */
+  /* CONTROLS */
   .btn {
     background: var(--surface-2);
     color: var(--text);
@@ -185,6 +185,7 @@
   .btn:active { transform: scale(0.97); }
   .btn-primary { background: var(--primary); border-color: transparent; color: #fff; }
   .btn-success { background: var(--success); border-color: transparent; color: #fff; }
+  .btn-warning { background: #d97706; border-color: transparent; color: #fff; }
   .btn-danger { background: var(--danger-soft); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
   .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: var(--radius-sm); }
 
@@ -219,7 +220,7 @@
 
   input[type="text"]:focus, select:focus { border-color: var(--primary); }
 
-  /* MODE SELECTOR */
+  /* HOME MODE CONFIG */
   .mode-bar {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -262,7 +263,7 @@
     font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--muted);
     margin-bottom: 7px;
   }
 
@@ -304,9 +305,9 @@
   }
 
   .game-option-name { font-size: 13px; font-weight: 800; }
-  .game-option-desc { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+  .game-option-desc { font-size: 11px; color: var(--muted); margin-top: 3px; }
 
-  /* PLAYER CARDS & SCOREBOARD */
+  /* PARTICIPANTS & SCOREBOARD */
   .roster-item {
     display: flex;
     align-items: center;
@@ -369,7 +370,7 @@
     justify-content: space-between;
     gap: 6px;
     font-size: 11px;
-    color: var(--text-muted);
+    color: var(--muted);
   }
 
   .checkout-box {
@@ -399,7 +400,7 @@
     border: 1px solid var(--line);
     font-size: 12px;
     font-weight: 800;
-    color: var(--text-muted);
+    color: var(--muted);
   }
 
   .dart-slot.has-dart {
@@ -407,7 +408,20 @@
     border-color: rgba(96, 165, 250, 0.45);
   }
 
-  /* INPUT PAD & SVG BOARD */
+  /* VOLLEY BANNER & INPUTS */
+  .volley-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+
   .mult-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -470,7 +484,7 @@
     cursor: pointer;
   }
 
-  /* CRICKET & STATS */
+  /* TABLES, STATS & SETTINGS */
   .cricket-tbl {
     width: 100%;
     border-collapse: collapse;
@@ -485,7 +499,7 @@
 
   .cricket-tbl th {
     background: var(--surface-2);
-    color: var(--text-muted);
+    color: var(--muted);
     font-size: 12px;
   }
 
@@ -507,7 +521,7 @@
   }
 
   .stat-num { font-size: 16px; font-weight: 900; }
-  .stat-lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; }
+  .stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
 
   .setting-row {
     display: flex;
@@ -521,7 +535,7 @@
   .setting-row:last-child { border-bottom: none; }
   .setting-row input[type="checkbox"] { width: 20px; height: 20px; }
 
-  /* BOTTOM NAV */
+  /* BOTTOM NAVIGATION */
   .tab-bar {
     position: fixed;
     bottom: 0;
@@ -539,7 +553,7 @@
   .tab-btn {
     background: none;
     border: none;
-    color: var(--text-muted);
+    color: var(--muted);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -552,7 +566,7 @@
 
   .tab-btn.is-active { color: var(--primary); }
 
-  /* MODAL & TOAST */
+  /* MODALS & TOAST */
   .overlay {
     position: fixed;
     inset: 0;
@@ -652,7 +666,7 @@
     <div id="headerLogo" class="brand-mark">SD</div>
     <div style="min-width:0;">
       <div id="headerTitle" class="brand-name">SLIP-Darts Studio</div>
-      <div id="headerSub" class="brand-tagline">Refonte PWA • Scorer &amp; Stats</div>
+      <div id="headerSub" class="brand-tagline">Scorer • Stats • PWA</div>
     </div>
   </div>
   <span id="pwaStatusBadge" class="badge badge-ok">PWA READY</span>
@@ -704,6 +718,11 @@
     <div id="liveExtraBoard"></div>
 
     <div class="panel">
+      <div class="volley-banner">
+        <span>Volée : <strong id="volleySumText">0 pts</strong></span>
+        <span id="volleyStatusPill" class="badge">Flèche 1/3</span>
+      </div>
+
       <div id="keypadSurface">
         <div class="mult-row">
           <button type="button" id="multKey1" class="mult-key m1" onclick="app.setMult(1)">Simple (x1)</button>
@@ -721,7 +740,7 @@
       <div class="actions-row">
         <button type="button" class="btn" onclick="app.undoLastStep()">↩ Annuler</button>
         <button type="button" class="btn" onclick="app.throwDart(0, 1)">Manqué (0)</button>
-        <button type="button" class="btn btn-primary" onclick="app.nextTurn()">Tour suivant ➔</button>
+        <button type="button" id="btnNextTurn" class="btn btn-primary" onclick="app.nextTurn()">Tour suivant ➔</button>
       </div>
     </div>
   </section>
@@ -754,4 +773,1416 @@
   </section>
 
   <!-- VIEW 5: HISTORY -->
-  <section id="v
+  <section id="view-history" class="app-view" style="display:none;">
+    <div class="panel">
+      <div class="flex-between">
+        <div class="panel-label" style="margin:0;">Historique des parties</div>
+        <button type="button" class="btn btn-sm btn-danger" onclick="app.clearHistory()">Vider</button>
+      </div>
+      <div id="historyListBox" class="mt-12"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 6: SETTINGS -->
+  <section id="view-settings" class="app-view" style="display:none;">
+    <div class="panel">
+      <div class="panel-label">Identité de l'application</div>
+      <label class="muted">Titre</label>
+      <input type="text" id="setBrandTitle" class="mt-8">
+      <label class="muted mt-12" style="display:block;">Sous-titre</label>
+      <input type="text" id="setBrandSub" class="mt-8">
+      <label class="muted mt-12" style="display:block;">Logo personnalisé</label>
+      <div class="flex-row mt-8">
+        <div id="setLogoPreview" class="brand-mark">SD</div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById('fileLogoPicker').click()">Choisir une image</button>
+        <input type="file" id="fileLogoPicker" accept="image/*" style="display:none;">
+      </div>
+      <button type="button" class="btn btn-primary mt-12" onclick="app.saveBrand()">Enregistrer</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-label">Audio &amp; Règles</div>
+      <div class="setting-row">
+        <span>Annonce vocale (FR)</span>
+        <input type="checkbox" id="chkPrefVoice" onchange="app.savePrefs()">
+      </div>
+      <div class="setting-row">
+        <span>Sons d'impact et 180</span>
+        <input type="checkbox" id="chkPrefSound" onchange="app.savePrefs()">
+      </div>
+      <div class="setting-row">
+        <span>Passage auto après 3 flèches</span>
+        <input type="checkbox" id="chkPrefAutoAdvance" onchange="app.savePrefs()">
+      </div>
+      <div class="setting-row">
+        <span>Killer : Autokill activé</span>
+        <input type="checkbox" id="chkPrefAutokill" onchange="app.savePrefs()">
+      </div>
+      <div class="setting-row">
+        <span>Badge PWA visible</span>
+        <input type="checkbox" id="chkPrefBadge" onchange="app.savePrefs()">
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-label">Données &amp; Sauvegarde</div>
+      <div class="flex-row">
+        <button type="button" class="btn btn-sm" onclick="app.exportJson()">Exporter JSON</button>
+        <button type="button" class="btn btn-sm" onclick="document.getElementById('fileJsonPicker').click()">Importer JSON</button>
+        <input type="file" id="fileJsonPicker" accept=".json,application/json" style="display:none;">
+        <button type="button" class="btn btn-sm btn-danger" onclick="app.resetAllData()">Réinitialiser</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="tab-bar">
+  <button type="button" id="navTab-home" class="tab-btn is-active" onclick="app.goTab('home')"><span>🎯</span><span>Jouer</span></button>
+  <button type="button" id="navTab-players" class="tab-btn" onclick="app.goTab('players')"><span>👥</span><span>Joueurs</span></button>
+  <button type="button" id="navTab-stats" class="tab-btn" onclick="app.goTab('stats')"><span>📊</span><span>Stats</span></button>
+  <button type="button" id="navTab-history" class="tab-btn" onclick="app.goTab('history')"><span>🕒</span><span>Historique</span></button>
+  <button type="button" id="navTab-settings" class="tab-btn" onclick="app.goTab('settings')"><span>⚙️</span><span>Réglages</span></button>
+</nav>
+
+<script>
+(function() {
+  "use strict";
+
+  const STORAGE_KEY = "slip_darts_clean_v2";
+  const PALETTE = ["#2563eb", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899", "#06b6d4", "#84cc16"];
+  const RING_ORDER = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
+  const CRICKET_NUMS = [15, 16, 17, 18, 19, 20, 25];
+
+  const HALVE_STAGES = [
+    { label: "15", kind: "SEG", target: 15 },
+    { label: "16", kind: "SEG", target: 16 },
+    { label: "Double", kind: "MULT", target: 2 },
+    { label: "17", kind: "SEG", target: 17 },
+    { label: "18", kind: "SEG", target: 18 },
+    { label: "Triple", kind: "MULT", target: 3 },
+    { label: "19", kind: "SEG", target: 19 },
+    { label: "20", kind: "SEG", target: 20 },
+    { label: "BULL", kind: "SEG", target: 25 }
+  ];
+
+  const EXTRA_MODES = {
+    KILLER: { name: "Killer", desc: "3 marques sur sa cible puis élimination des autres" },
+    SHANGHAI: { name: "Shanghai", desc: "7 tours (1 à 7) — S + D + T = victoire directe" },
+    BOBS27: { name: "Bob's 27", desc: "Départ 27 pts, doubles du 1 au Bull, survie > 0" },
+    HALVE: { name: "Halve It", desc: "9 contrats — score divisé par 2 si raté" },
+    CLOCK: { name: "Tour de l'horloge", desc: "Valider 1 à 20 puis Bull dans l'ordre" },
+    HIGHSCORE: { name: "High Score", desc: "Score maximal en 7 volées (21 flèches)" }
+  };
+
+  const X01_SCORES = [301, 501, 701, 1001];
+  const IN_RULES = ["Straight In", "Double In", "Master In"];
+  const OUT_RULES = ["Straight Out", "Double Out", "Master Out"];
+  const CRICKET_MODES = ["Standard", "Cut-Throat", "No-Score"];
+
+  const FINISH_MAP = {
+    170: "T20 T20 BULL", 167: "T20 T19 BULL", 164: "T20 T18 BULL", 161: "T20 T17 BULL",
+    160: "T20 T20 D20", 158: "T20 T20 D19", 157: "T20 T19 D20", 156: "T20 T20 D18",
+    155: "T20 T19 D19", 154: "T20 T18 D20", 153: "T20 T19 D18", 152: "T20 T20 D16",
+    151: "T20 T17 D20", 150: "T20 T18 D18", 148: "T20 T20 D14", 144: "T20 T20 D12",
+    141: "T20 T19 D12", 140: "T20 T20 D10", 138: "T20 T18 D12", 136: "T20 T20 D8",
+    132: "T20 T16 D12", 130: "T20 T18 D8", 128: "T18 T14 D16", 126: "T19 T19 D6",
+    124: "T20 T16 D8", 121: "T20 T11 D14", 120: "T20 S20 D20", 116: "T20 S16 D20",
+    112: "T20 S12 D20", 110: "T20 S10 D20", 107: "T19 S10 D20", 104: "T18 S10 D20",
+    101: "T17 S10 D20", 100: "T20 D20", 96: "T20 D18", 92: "T20 D16", 90: "T18 D18",
+    88: "T16 D20", 86: "T18 D16", 84: "T20 D12", 82: "BULL D16", 80: "T20 D10",
+    78: "T18 D12", 76: "T20 D8", 74: "T14 D16", 72: "T16 D12", 70: "T10 D20",
+    68: "T20 D4", 66: "T10 D18", 64: "T16 D8", 62: "T10 D16", 60: "S20 D20",
+    58: "S18 D20", 56: "S16 D20", 54: "S14 D20", 52: "S12 D20", 50: "BULL",
+    48: "S16 D16", 46: "S6 D20", 44: "S12 D16", 42: "S10 D16", 40: "D20",
+    38: "D19", 36: "D18", 34: "D17", 32: "D16", 30: "D15", 28: "D14", 26: "D13",
+    24: "D12", 22: "D11", 20: "D10", 18: "D9", 16: "D8", 14: "D7", 12: "D6",
+    10: "D5", 8: "D4", 6: "D3", 4: "D2", 2: "D1"
+  };
+
+  function createDefaultModel() {
+    return {
+      brand: {
+        title: "SLIP-Darts Studio",
+        subtitle: "Scorer • Stats • PWA",
+        logo: ""
+      },
+      prefs: {
+        voice: true,
+        sound: true,
+        autoAdvance: false,
+        autokill: false,
+        showBadge: true,
+        useSvg: false
+      },
+      config: {
+        group: "X01",
+        x01Points: 501,
+        inRule: "Straight In",
+        outRule: "Double Out",
+        sets: 1,
+        legs: 1,
+        cricketMode: "Standard",
+        extraKey: "KILLER",
+        shuffle: false,
+        participants: [
+          { name: "Joueur 1", isBot: false, botLevel: 2, color: PALETTE[0] },
+          { name: "Joueur 2", isBot: false, botLevel: 2, color: PALETTE[1] }
+        ]
+      },
+      roster: [
+        { name: "Joueur 1", color: PALETTE[0] },
+        { name: "Joueur 2", color: PALETTE[1] }
+      ],
+      playerStats: {},
+      matchHistory: []
+    };
+  }
+
+  let model = createDefaultModel();
+  let activeMatch = null;
+  let selectedMult = 1;
+  let volleyComplete = false;
+  let botTimerId = null;
+  let audioContext = null;
+
+  function loadStorage() {
+    try {
+      const raw = window.localStorage ? window.localStorage.getItem(STORAGE_KEY) : null;
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return;
+      const def = createDefaultModel();
+      model.brand = Object.assign(def.brand, parsed.brand || {});
+      model.prefs = Object.assign(def.prefs, parsed.prefs || {});
+      model.config = Object.assign(def.config, parsed.config || {});
+      if (!Array.isArray(model.config.participants) || model.config.participants.length === 0) {
+        model.config.participants = def.config.participants;
+      }
+      if (Array.isArray(parsed.roster) && parsed.roster.length > 0) {
+        model.roster = parsed.roster;
+      }
+      if (parsed.playerStats && typeof parsed.playerStats === "object") {
+        model.playerStats = parsed.playerStats;
+      }
+      if (Array.isArray(parsed.matchHistory)) {
+        model.matchHistory = parsed.matchHistory;
+      }
+    } catch (_) {}
+  }
+
+  function persistStorage() {
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(model));
+      }
+    } catch (_) {}
+  }
+
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function toast(msg) {
+    const el = document.getElementById("toastBanner");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("is-visible");
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove("is-visible"), 2200);
+  }
+
+  function beep(freq, duration, wave) {
+    if (!model.prefs.sound) return;
+    try {
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return;
+      if (!audioContext) audioContext = new AudioCtor();
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.type = wave || "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+      osc.start();
+      osc.stop(audioContext.currentTime + duration);
+    } catch (_) {}
+  }
+
+  function speakFr(phrase) {
+    if (!model.prefs.voice || !phrase) return;
+    try {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(String(phrase));
+        utter.lang = "fr-FR";
+        utter.rate = 1.05;
+        window.speechSynthesis.speak(utter);
+      }
+    } catch (_) {}
+  }
+
+  function setupPwa() {
+    try {
+      if (typeof Blob === "undefined" || typeof URL === "undefined") return;
+      const manifestObj = {
+        name: model.brand.title || "SLIP-Darts Studio",
+        short_name: "SLIP-Darts",
+        display: "standalone",
+        background_color: "#070b14",
+        theme_color: "#070b14",
+        start_url: "./"
+      };
+      const mUrl = URL.createObjectURL(new Blob([JSON.stringify(manifestObj)], { type: "application/json" }));
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = mUrl;
+      document.head.appendChild(link);
+
+      if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+        const swCode = "self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('fetch',e=>e.respondWith(fetch(e.request).catch(()=>caches.match(e.request))));";
+        const swUrl = URL.createObjectURL(new Blob([swCode], { type: "application/javascript" }));
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  function applyBrand() {
+    document.getElementById("headerTitle").textContent = model.brand.title;
+    document.getElementById("headerSub").textContent = model.brand.subtitle;
+    document.getElementById("pwaStatusBadge").style.display = model.prefs.showBadge === false ? "none" : "";
+    const logoMarkup = model.brand.logo ? `<img src="${model.brand.logo}" alt="Logo">` : "SD";
+    document.getElementById("headerLogo").innerHTML = logoMarkup;
+    document.getElementById("setLogoPreview").innerHTML = logoMarkup;
+  }
+
+  function showView(viewId) {
+    document.querySelectorAll(".app-view").forEach(v => { v.style.display = "none"; });
+    const target = document.getElementById("view-" + viewId);
+    if (target) target.style.display = "";
+  }
+
+  const app = {
+    goTab(tab) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("is-active"));
+      const activeBtn = document.getElementById("navTab-" + tab);
+      if (activeBtn) activeBtn.classList.add("is-active");
+      showView(tab);
+
+      if (tab === "home") this.renderHome();
+      if (tab === "players") this.renderRoster();
+      if (tab === "stats") this.renderStats();
+      if (tab === "history") this.renderHistory();
+      if (tab === "settings") this.syncSettings();
+    },
+
+    setGroup(grp) {
+      model.config.group = grp;
+      persistStorage();
+      this.renderHome();
+    },
+
+    cycleX01() {
+      const i = X01_SCORES.indexOf(model.config.x01Points);
+      model.config.x01Points = X01_SCORES[(i + 1) % X01_SCORES.length];
+      persistStorage();
+      this.renderHome();
+    },
+
+    cycleIn() {
+      const i = IN_RULES.indexOf(model.config.inRule);
+      model.config.inRule = IN_RULES[(i + 1) % IN_RULES.length];
+      persistStorage();
+      this.renderHome();
+    },
+
+    cycleOut() {
+      const i = OUT_RULES.indexOf(model.config.outRule);
+      model.config.outRule = OUT_RULES[(i + 1) % OUT_RULES.length];
+      persistStorage();
+      this.renderHome();
+    },
+
+    cycleLegs() {
+      model.config.legs = model.config.legs >= 5 ? 1 : model.config.legs + 1;
+      persistStorage();
+      this.renderHome();
+    },
+
+    cycleCricket() {
+      const i = CRICKET_MODES.indexOf(model.config.cricketMode);
+      model.config.cricketMode = CRICKET_MODES[(i + 1) % CRICKET_MODES.length];
+      persistStorage();
+      this.renderHome();
+    },
+
+    pickExtra(key) {
+      model.config.group = "OTHER";
+      model.config.extraKey = key;
+      persistStorage();
+      this.renderHome();
+    },
+
+    toggleShuffle(checked) {
+      model.config.shuffle = !!checked;
+      persistStorage();
+    },
+
+    moveParticipant(idx, delta) {
+      const dest = idx + delta;
+      const list = model.config.participants;
+      if (dest < 0 || dest >= list.length) return;
+      [list[idx], list[dest]] = [list[dest], list[idx]];
+      persistStorage();
+      this.renderHome();
+    },
+
+    removeParticipant(idx) {
+      model.config.participants.splice(idx, 1);
+      persistStorage();
+      this.renderHome();
+    },
+
+    openParticipantModal() {
+      document.getElementById("modalRosterBox").innerHTML = model.roster.map((r, i) => `
+        <div class="roster-item">
+          <div class="flex-row">
+            <span class="avatar-dot" style="background:${r.color || PALETTE[i % PALETTE.length]}">${esc(r.name.slice(0, 2).toUpperCase())}</span>
+            <strong>${esc(r.name)}</strong>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" onclick="app.pickFromRoster(${i})">Ajouter</button>
+        </div>
+      `).join("");
+      document.getElementById("participantModal").classList.add("is-open");
+    },
+
+    closeParticipantModal() {
+      document.getElementById("participantModal").classList.remove("is-open");
+    },
+
+    pickFromRoster(idx) {
+      const r = model.roster[idx];
+      if (r) {
+        model.config.participants.push({
+          name: r.name,
+          isBot: false,
+          botLevel: 2,
+          color: r.color || PALETTE[model.config.participants.length % PALETTE.length]
+        });
+        persistStorage();
+        this.renderHome();
+      }
+      this.closeParticipantModal();
+    },
+
+    createPlayerFromModal() {
+      const inp = document.getElementById("modalPlayerName");
+      const name = (inp.value || "").trim();
+      if (!name) return;
+      const col = PALETTE[model.roster.length % PALETTE.length];
+      model.roster.push({ name, color: col });
+      model.config.participants.push({ name, isBot: false, botLevel: 2, color: col });
+      inp.value = "";
+      persistStorage();
+      this.renderHome();
+      this.closeParticipantModal();
+    },
+
+    addBotFromModal() {
+      const lvl = parseInt(document.getElementById("modalBotLevel").value, 10) || 2;
+      const count = model.config.participants.filter(p => p.isBot).length + 1;
+      const col = PALETTE[(model.config.participants.length + 2) % PALETTE.length];
+      model.config.participants.push({
+        name: "Bot " + count,
+        isBot: true,
+        botLevel: lvl,
+        color: col
+      });
+      persistStorage();
+      this.renderHome();
+      this.closeParticipantModal();
+    },
+
+    renderHome() {
+      const cfg = model.config;
+      document.getElementById("tabGrp-X01").classList.toggle("is-active", cfg.group === "X01");
+      document.getElementById("tabGrp-CRICKET").classList.toggle("is-active", cfg.group === "CRICKET");
+      document.getElementById("tabGrp-OTHER").classList.toggle("is-active", cfg.group === "OTHER");
+
+      const container = document.getElementById("modeConfigContainer");
+      if (cfg.group === "X01") {
+        container.innerHTML = `
+          <div class="config-grid">
+            <div class="config-card">
+              <div class="config-title">Points</div>
+              <button type="button" class="config-val-btn tone-green" onclick="app.cycleX01()">${cfg.x01Points}</button>
+            </div>
+            <div class="config-card">
+              <div class="config-title">Sortie</div>
+              <button type="button" class="config-val-btn tone-blue" onclick="app.cycleOut()">${esc(cfg.outRule)}</button>
+            </div>
+            <div class="config-card">
+              <div class="config-title">Entrée</div>
+              <button type="button" class="config-val-btn" onclick="app.cycleIn()">${esc(cfg.inRule)}</button>
+            </div>
+            <div class="config-card">
+              <div class="config-title">Legs gagnants</div>
+              <button type="button" class="config-val-btn tone-amber" onclick="app.cycleLegs()">${cfg.legs} Leg${cfg.legs > 1 ? "s" : ""}</button>
+            </div>
+          </div>
+        `;
+      } else if (cfg.group === "CRICKET") {
+        container.innerHTML = `
+          <div class="config-grid">
+            <div class="config-card">
+              <div class="config-title">Variante</div>
+              <button type="button" class="config-val-btn tone-green" onclick="app.cycleCricket()">${esc(cfg.cricketMode)}</button>
+            </div>
+            <div class="config-card">
+              <div class="config-title">Legs gagnants</div>
+              <button type="button" class="config-val-btn tone-blue" onclick="app.cycleLegs()">${cfg.legs} Leg${cfg.legs > 1 ? "s" : ""}</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const cards = Object.keys(EXTRA_MODES).map(k => {
+          const item = EXTRA_MODES[k];
+          const active = cfg.extraKey === k ? "is-active" : "";
+          return `
+            <button type="button" class="game-option ${active}" onclick="app.pickExtra('${k}')">
+              <div class="game-option-name">${esc(item.name)}</div>
+              <div class="game-option-desc">${esc(item.desc)}</div>
+            </button>
+          `;
+        }).join("");
+        container.innerHTML = `<div class="panel"><div class="panel-label">Sélection du jeu</div><div class="games-grid">${cards}</div></div>`;
+      }
+
+      document.getElementById("chkShufflePlayers").checked = !!cfg.shuffle;
+      document.getElementById("selectedCount").textContent = String(cfg.participants.length);
+      document.getElementById("selectedPlayersBox").innerHTML = cfg.participants.map((p, i) => {
+        const botBadge = p.isBot ? ` <span class="badge">BOT N${p.botLevel || 2}</span>` : "";
+        return `
+          <div class="roster-item">
+            <div class="flex-row">
+              <span class="avatar-dot" style="background:${p.color || PALETTE[i % PALETTE.length]}">${esc((p.name || "J").slice(0, 2).toUpperCase())}</span>
+              <strong>${esc(p.name)}</strong>${botBadge}
+            </div>
+            <div class="flex-row">
+              ${i > 0 ? `<button type="button" class="btn btn-sm" onclick="app.moveParticipant(${i}, -1)">↑</button>` : ""}
+              <button type="button" class="btn btn-sm btn-danger" onclick="app.removeParticipant(${i})">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    },
+
+    startMatch() {
+      clearTimeout(botTimerId);
+      const cfg = model.config;
+      let lineup = cfg.participants.slice();
+      if (lineup.length === 0) {
+        lineup = [{ name: "Joueur 1", isBot: false, botLevel: 2, color: PALETTE[0] }];
+      }
+      if (cfg.shuffle) {
+        for (let i = lineup.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [lineup[i], lineup[j]] = [lineup[j], lineup[i]];
+        }
+      }
+
+      const modeKey = cfg.group === "X01" ? "X01" : (cfg.group === "CRICKET" ? "CRICKET" : cfg.extraKey);
+      const startPts = modeKey === "X01" ? (cfg.x01Points || 501) : (modeKey === "BOBS27" ? 27 : 0);
+      const modeTitle = modeKey === "X01"
+        ? `X01 ${startPts} · ${cfg.outRule}`
+        : (modeKey === "CRICKET" ? `Cricket ${cfg.cricketMode}` : EXTRA_MODES[modeKey].name);
+
+      const killerTargets = [20, 19, 18, 17, 16, 15, 14, 13];
+      for (let i = killerTargets.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [killerTargets[i], killerTargets[j]] = [killerTargets[j], killerTargets[i]];
+      }
+
+      activeMatch = {
+        modeKey,
+        modeTitle,
+        startPts,
+        inRule: cfg.inRule,
+        outRule: cfg.outRule,
+        cricketMode: cfg.cricketMode,
+        legsNeeded: cfg.legs || 1,
+        legStarter: 0,
+        turnIdx: 0,
+        dartInTurn: 0,
+        roundNum: 1,
+        turnLog: [],
+        statusText: "Partie lancée",
+        historyStack: [],
+        finished: false,
+        players: lineup.map((p, idx) => {
+          const marks = {};
+          CRICKET_NUMS.forEach(n => { marks[n] = 0; });
+          return {
+            name: p.name,
+            isBot: !!p.isBot,
+            botLevel: p.botLevel || 2,
+            color: p.color || PALETTE[idx % PALETTE.length],
+            score: startPts,
+            legsWon: 0,
+            hasEntered: modeKey !== "X01" || cfg.inRule === "Straight In",
+            alive: true,
+            killerTarget: killerTargets[idx % killerTargets.length],
+            killerLives: 0,
+            isKiller: false,
+            clockTarget: 1,
+            shanghaiMap: { 1: false, 2: false, 3: false },
+            halveHit: false,
+            marks,
+            dartsCount: 0,
+            ptsTotal: 0,
+            f9Darts: 0,
+            f9Pts: 0,
+            c100: 0,
+            c140: 0,
+            c180: 0,
+            turnPts: 0
+          };
+        })
+      };
+
+      volleyComplete = false;
+      selectedMult = 1;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("is-active"));
+      showView("game");
+      buildKeypad();
+      syncInputSurface();
+      renderLiveMatch();
+      queueBotMove();
+    },
+
+    quitMatch() {
+      clearTimeout(botTimerId);
+      activeMatch = null;
+      volleyComplete = false;
+      this.goTab("home");
+    },
+
+    setMult(m) {
+      selectedMult = m;
+      document.getElementById("multKey1").className = "mult-key" + (m === 1 ? " m1" : "");
+      document.getElementById("multKey2").className = "mult-key" + (m === 2 ? " m2" : "");
+      document.getElementById("multKey3").className = "mult-key" + (m === 3 ? " m3" : "");
+    },
+
+    toggleInputSurface() {
+      model.prefs.useSvg = !model.prefs.useSvg;
+      persistStorage();
+      syncInputSurface();
+    },
+
+    throwDart(seg, forcedMult) {
+      const m = activeMatch;
+      if (!m || m.finished) return;
+      if (volleyComplete) {
+        toast("3 flèches jouées — appuie sur Tour suivant");
+        return;
+      }
+
+      m.historyStack.push(JSON.stringify({
+        players: m.players,
+        turnIdx: m.turnIdx,
+        dartInTurn: m.dartInTurn,
+        roundNum: m.roundNum,
+        turnLog: m.turnLog,
+        statusText: m.statusText,
+        volleyComplete
+      }));
+      if (m.historyStack.length > 80) m.historyStack.shift();
+
+      const p = m.players[m.turnIdx];
+      let mult = forcedMult != null ? forcedMult : selectedMult;
+      if (seg === 0) mult = 1;
+      if (seg === 25 && mult === 3) mult = 2;
+
+      const pts = seg * mult;
+      const label = seg === 0 ? "0" : (seg === 25 ? (mult === 2 ? "DBULL" : "BULL") : `${mult === 3 ? "T" : (mult === 2 ? "D" : "S")}${seg}`);
+      m.turnLog.push(label);
+      beep(seg === 0 ? 180 : 420 + seg * 12, 0.08, "sine");
+
+      if (m.modeKey === "X01") {
+        if (!p.hasEntered) {
+          const validIn = seg > 0 && (
+            (m.inRule === "Double In" && mult === 2) ||
+            (m.inRule === "Master In" && (mult === 2 || mult === 3))
+          );
+          if (validIn) {
+            p.hasEntered = true;
+            p.score = Math.max(0, p.score - pts);
+            addDartStat(p, pts);
+            m.statusText = `${p.name} entre (${label}) · reste ${p.score}`;
+            speakFr(String(p.score));
+            if (p.score === 0 && finishLeg(m, m.turnIdx)) return;
+          } else {
+            addDartStat(p, 0);
+            m.statusText = `${p.name} · ${m.inRule} requis`;
+          }
+        } else {
+          const nextVal = p.score - pts;
+          let canFinish = false;
+          if (nextVal === 0) {
+            if (m.outRule === "Straight Out") canFinish = true;
+            else if (m.outRule === "Double Out") canFinish = mult === 2;
+            else if (m.outRule === "Master Out") canFinish = mult === 2 || mult === 3;
+          }
+          const busted = nextVal < 0 ||
+            (nextVal === 0 && !canFinish) ||
+            ((m.outRule === "Double Out" || m.outRule === "Master Out") && nextVal === 1);
+
+          if (busted) {
+            addDartStat(p, 0);
+            p.score += p.turnPts;
+            p.turnPts = 0;
+            m.statusText = `${p.name} : BUST !`;
+            beep(150, 0.25, "sawtooth");
+            speakFr("Bust");
+            this.setMult(1);
+            volleyComplete = true;
+            if (model.prefs.autoAdvance) {
+              volleyComplete = false;
+              stepNextPlayer(m);
+              renderLiveMatch();
+              queueBotMove();
+            } else {
+              renderLiveMatch();
+            }
+            return;
+          }
+
+          p.score = nextVal;
+          addDartStat(p, pts);
+          if (p.score === 0 && finishLeg(m, m.turnIdx)) return;
+          m.statusText = `${p.name} : ${label} (reste ${p.score})`;
+          speakFr(String(p.score));
+        }
+      } else if (m.modeKey === "CRICKET") {
+        addDartStat(p, 0);
+        if (CRICKET_NUMS.includes(seg)) {
+          const prev = p.marks[seg] || 0;
+          const next = Math.min(3, prev + mult);
+          const extra = Math.max(0, prev + mult - 3);
+          p.marks[seg] = next;
+
+          const allOthersClosed = m.players.every((other, idx) => idx === m.turnIdx || (other.marks[seg] || 0) >= 3);
+          if (next === 3 && extra > 0 && !allOthersClosed && m.cricketMode !== "No-Score") {
+            const bonus = seg * extra;
+            if (m.cricketMode === "Cut-Throat") {
+              m.players.forEach((other, idx) => {
+                if (idx !== m.turnIdx && (other.marks[seg] || 0) < 3) other.score += bonus;
+              });
+            } else {
+              p.score += bonus;
+            }
+            p.ptsTotal += bonus;
+          }
+
+          const selfClosedAll = CRICKET_NUMS.every(n => (p.marks[n] || 0) >= 3);
+          const oppScores = m.players.filter((_, idx) => idx !== m.turnIdx).map(o => o.score);
+          let leadOk = true;
+          if (oppScores.length > 0) {
+            if (m.cricketMode === "Cut-Throat") leadOk = p.score <= Math.min(...oppScores);
+            else if (m.cricketMode === "Standard") leadOk = p.score >= Math.max(...oppScores);
+          }
+          if (selfClosedAll && leadOk && finishLeg(m, m.turnIdx)) return;
+          m.statusText = `${p.name} : ${label}`;
+        } else {
+          m.statusText = `${p.name} : hors Cricket`;
+        }
+      } else if (m.modeKey === "KILLER") {
+        addDartStat(p, pts);
+        if (!p.isKiller) {
+          if (seg === p.killerTarget) {
+            p.killerLives = Math.min(3, p.killerLives + mult);
+            if (p.killerLives >= 3) {
+              p.isKiller = true;
+              m.statusText = `${p.name} est KILLER !`;
+              speakFr(`${p.name} est Killer`);
+            } else {
+              m.statusText = `${p.name} : ${p.killerLives}/3 sur ${p.killerTarget}`;
+            }
+          } else {
+            m.statusText = `${p.name} vise le ${p.killerTarget}`;
+          }
+        } else {
+          const foe = m.players.find((pl, idx) => idx !== m.turnIdx && pl.alive && pl.killerTarget === seg);
+          if (foe) {
+            foe.killerLives = Math.max(0, foe.killerLives - mult);
+            if (foe.killerLives === 0) {
+              foe.alive = false;
+              m.statusText = `${p.name} élimine ${foe.name} !`;
+            } else {
+              m.statusText = `${p.name} touche ${foe.name} (${foe.killerLives}/3)`;
+            }
+          } else if (seg === p.killerTarget && model.prefs.autokill) {
+            p.killerLives = Math.max(0, p.killerLives - mult);
+            if (p.killerLives === 0) p.alive = false;
+            m.statusText = `${p.name} : Autokill`;
+          } else {
+            m.statusText = `${p.name} (Killer) : ${label}`;
+          }
+        }
+        const aliveList = m.players.filter(pl => pl.alive);
+        if (aliveList.length === 1) {
+          endMatch(m, aliveList[0].name);
+          return;
+        }
+      } else if (m.modeKey === "SHANGHAI") {
+        const gained = seg === m.roundNum ? m.roundNum * mult : 0;
+        addDartStat(p, gained);
+        p.score += gained;
+        if (seg === m.roundNum) p.shanghaiMap[mult] = true;
+        if (p.shanghaiMap[1] && p.shanghaiMap[2] && p.shanghaiMap[3]) {
+          toast(`⚡ SHANGHAI ! ${p.name} gagne`);
+          endMatch(m, p.name);
+          return;
+        }
+        m.statusText = `${p.name} (Cible ${m.roundNum}) : +${gained}`;
+      } else if (m.modeKey === "BOBS27") {
+        const bNum = m.roundNum <= 20 ? m.roundNum : 25;
+        const okDouble = seg === bNum && mult === 2;
+        const bGain = okDouble ? bNum * 2 : 0;
+        addDartStat(p, bGain);
+        if (okDouble) {
+          p.score += bGain;
+          m.statusText = `${p.name} : +${bGain} (Total ${p.score})`;
+        } else {
+          m.statusText = `${p.name} : raté D${bNum === 25 ? "BULL" : bNum}`;
+        }
+        if (m.dartInTurn === 2 && !m.turnLog.some(d => d.startsWith("D"))) {
+          p.score -= bNum * 2;
+          if (p.score < 0) p.alive = false;
+        }
+        const bAlive = m.players.filter(pl => pl.alive);
+        if (bAlive.length === 1 && m.players.length > 1) {
+          endMatch(m, bAlive[0].name);
+          return;
+        }
+      } else if (m.modeKey === "HALVE") {
+        const stage = HALVE_STAGES[m.roundNum - 1] || HALVE_STAGES[0];
+        const hitStage = (stage.kind === "SEG" && seg === stage.target) || (stage.kind === "MULT" && seg > 0 && mult === stage.target);
+        const hGain = hitStage ? pts : 0;
+        addDartStat(p, hGain);
+        p.score += hGain;
+        if (hitStage) p.halveHit = true;
+        m.statusText = `${p.name} (${stage.label}) : +${hGain}`;
+        if (m.dartInTurn === 2) {
+          if (!p.halveHit) p.score = Math.floor(p.score / 2);
+          p.halveHit = false;
+        }
+      } else if (m.modeKey === "CLOCK") {
+        addDartStat(p, seg === p.clockTarget ? seg : 0);
+        if (seg === p.clockTarget) {
+          if (p.clockTarget === 25) {
+            endMatch(m, p.name);
+            return;
+          }
+          p.clockTarget = p.clockTarget === 20 ? 25 : p.clockTarget + 1;
+          p.score = p.clockTarget;
+          m.statusText = `${p.name} → cible ${p.clockTarget === 25 ? "BULL" : p.clockTarget}`;
+        } else {
+          m.statusText = `${p.name} vise ${p.clockTarget === 25 ? "BULL" : p.clockTarget}`;
+        }
+      } else if (m.modeKey === "HIGHSCORE") {
+        addDartStat(p, pts);
+        p.score += pts;
+        m.statusText = `${p.name} : +${pts} (Total ${p.score})`;
+      }
+
+      this.setMult(1);
+      m.dartInTurn += 1;
+      if (m.dartInTurn >= 3) {
+        if (model.prefs.autoAdvance) {
+          volleyComplete = false;
+          if (stepNextPlayer(m)) return;
+        } else {
+          volleyComplete = true;
+        }
+      }
+      renderLiveMatch();
+      queueBotMove();
+    },
+
+    nextTurn() {
+      const m = activeMatch;
+      if (!m || m.finished) return;
+      this.setMult(1);
+      volleyComplete = false;
+      if (stepNextPlayer(m)) return;
+      renderLiveMatch();
+      queueBotMove();
+    },
+
+    undoLastStep() {
+      const m = activeMatch;
+      if (!m || !m.historyStack.length) {
+        toast("Rien à annuler");
+        return;
+      }
+      clearTimeout(botTimerId);
+      const snap = JSON.parse(m.historyStack.pop());
+      m.players = snap.players;
+      m.turnIdx = snap.turnIdx;
+      m.dartInTurn = snap.dartInTurn;
+      m.roundNum = snap.roundNum;
+      m.turnLog = snap.turnLog;
+      m.statusText = "Action annulée";
+      volleyComplete = !!snap.volleyComplete;
+      renderLiveMatch();
+    },
+
+    finishResultToHome() {
+      document.getElementById("resultModal").classList.remove("is-open");
+      this.goTab("home");
+    },
+
+    rematch() {
+      document.getElementById("resultModal").classList.remove("is-open");
+      this.startMatch();
+    },
+
+    addToRoster() {
+      const inp = document.getElementById("rosterInputName");
+      const name = (inp.value || "").trim();
+      if (!name) return;
+      model.roster.push({ name, color: PALETTE[model.roster.length % PALETTE.length] });
+      inp.value = "";
+      persistStorage();
+      this.renderRoster();
+    },
+
+    deleteFromRoster(idx) {
+      model.roster.splice(idx, 1);
+      persistStorage();
+      this.renderRoster();
+    },
+
+    renderRoster() {
+      const box = document.getElementById("rosterListBox");
+      if (!model.roster.length) {
+        box.innerHTML = `<div class="muted">Aucun joueur dans le carnet.</div>`;
+        return;
+      }
+      box.innerHTML = model.roster.map((r, i) => `
+        <div class="roster-item">
+          <div class="flex-row">
+            <span class="avatar-dot" style="background:${r.color || PALETTE[i % PALETTE.length]}">${esc(r.name.slice(0, 2).toUpperCase())}</span>
+            <strong>${esc(r.name)}</strong>
+          </div>
+          <button type="button" class="btn btn-sm btn-danger" onclick="app.deleteFromRoster(${i})">Supprimer</button>
+        </div>
+      `).join("");
+    },
+
+    renderStats() {
+      const box = document.getElementById("statsListBox");
+      const names = Object.keys(model.playerStats || {});
+      if (!names.length) {
+        box.innerHTML = `<div class="muted">Termine une partie pour voir les statistiques.</div>`;
+        return;
+      }
+      box.innerHTML = names.map(name => {
+        const s = model.playerStats[name];
+        const avg3 = s.darts > 0 ? ((s.pts / s.darts) * 3).toFixed(1) : "0.0";
+        const f9 = s.f9Darts > 0 ? ((s.f9Pts / s.f9Darts) * 3).toFixed(1) : "0.0";
+        const rate = s.games > 0 ? Math.round((s.wins / s.games) * 100) : 0;
+        return `
+          <div class="panel" style="background:var(--surface-2);margin-bottom:10px;">
+            <div class="flex-between">
+              <strong>${esc(name)}</strong>
+              <span class="badge">${s.wins}V / ${s.games}M (${rate}%)</span>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-cell"><div class="stat-num">${avg3}</div><div class="stat-lbl">Moy. 3 flèches</div></div>
+              <div class="stat-cell"><div class="stat-num">${f9}</div><div class="stat-lbl">9 premières</div></div>
+              <div class="stat-cell"><div class="stat-num">${s.c180} / ${s.c140}</div><div class="stat-lbl">180s / 140+</div></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    },
+
+    renderHistory() {
+      const box = document.getElementById("historyListBox");
+      if (!model.matchHistory.length) {
+        box.innerHTML = `<div class="muted">Aucune partie archivée.</div>`;
+        return;
+      }
+      box.innerHTML = model.matchHistory.map(h => {
+        const line = (h.players || []).map(p => `${esc(p.name)} (${p.avg3})`).join(" · ");
+        return `
+          <div class="panel" style="background:var(--surface-2);margin-bottom:8px;">
+            <div class="flex-between"><strong>🏆 ${esc(h.winner)}</strong><span class="muted">${esc(h.date)}</span></div>
+            <div style="font-size:12px;color:var(--warning);font-weight:700;margin-top:2px;">${esc(h.mode)}</div>
+            <div class="muted" style="font-size:11px;margin-top:4px;">${line}</div>
+          </div>
+        `;
+      }).join("");
+    },
+
+    clearHistory() {
+      model.matchHistory = [];
+      persistStorage();
+      this.renderHistory();
+    },
+
+    syncSettings() {
+      document.getElementById("setBrandTitle").value = model.brand.title;
+      document.getElementById("setBrandSub").value = model.brand.subtitle;
+      document.getElementById("chkPrefVoice").checked = !!model.prefs.voice;
+      document.getElementById("chkPrefSound").checked = !!model.prefs.sound;
+      document.getElementById("chkPrefAutoAdvance").checked = !!model.prefs.autoAdvance;
+      document.getElementById("chkPrefAutokill").checked = !!model.prefs.autokill;
+      document.getElementById("chkPrefBadge").checked = model.prefs.showBadge !== false;
+    },
+
+    saveBrand() {
+      model.brand.title = (document.getElementById("setBrandTitle").value || "SLIP-Darts Studio").trim();
+      model.brand.subtitle = (document.getElementById("setBrandSub").value || "").trim();
+      persistStorage();
+      applyBrand();
+      toast("Identité enregistrée");
+    },
+
+    savePrefs() {
+      model.prefs.voice = !!document.getElementById("chkPrefVoice").checked;
+      model.prefs.sound = !!document.getElementById("chkPrefSound").checked;
+      model.prefs.autoAdvance = !!document.getElementById("chkPrefAutoAdvance").checked;
+      model.prefs.autokill = !!document.getElementById("chkPrefAutokill").checked;
+      model.prefs.showBadge = !!document.getElementById("chkPrefBadge").checked;
+      persistStorage();
+      applyBrand();
+    },
+
+    exportJson() {
+      const blob = new Blob([JSON.stringify(model, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "slip-darts-sauvegarde.json";
+      a.click();
+    },
+
+    resetAllData() {
+      try {
+        if (window.localStorage) window.localStorage.removeItem(STORAGE_KEY);
+      } catch (_) {}
+      model = createDefaultModel();
+      persistStorage();
+      applyBrand();
+      this.renderHome();
+      this.syncSettings();
+      toast("Données réinitialisées");
+    }
+  };
+
+  window.app = app;
+
+  function addDartStat(p, pts) {
+    p.dartsCount += 1;
+    const safePts = Math.max(0, pts);
+    p.ptsTotal += safePts;
+    p.turnPts += safePts;
+    if (p.dartsCount <= 9) {
+      p.f9Darts += 1;
+      p.f9Pts += safePts;
+    }
+  }
+
+  function flushTurnMilestones(p) {
+    if (p.turnPts === 180) {
+      p.c180 += 1;
+      beep(880, 0.28, "triangle");
+      speakFr("Cent quatre-vingts !");
+      toast(`🔥 180 ! ${p.name}`);
+    } else if (p.turnPts >= 140) {
+      p.c140 += 1;
+    } else if (p.turnPts >= 100) {
+      p.c100 += 1;
+    }
+    p.turnPts = 0;
+  }
+
+  function finishLeg(m, winIdx) {
+    const winner = m.players[winIdx];
+    flushTurnMilestones(winner);
+    winner.legsWon += 1;
+    volleyComplete = false;
+    beep(660, 0.35, "sine");
+
+    if (winner.legsWon >= m.legsNeeded) {
+      endMatch(m, winner.name);
+      return true;
+    }
+
+    speakFr(`Manche pour ${winner.name}`);
+    toast(`Manche pour ${winner.name} (${winner.legsWon}/${m.legsNeeded})`);
+    m.legStarter = (m.legStarter + 1) % m.players.length;
+    m.turnIdx = m.legStarter;
+    m.dartInTurn = 0;
+    m.turnLog = [];
+    m.roundNum = 1;
+    m.players.forEach(pl => {
+      pl.score = m.startPts;
+      pl.hasEntered = m.modeKey !== "X01" || m.inRule === "Straight In";
+      pl.alive = true;
+      pl.killerLives = 0;
+      pl.isKiller = false;
+      pl.clockTarget = 1;
+      pl.halveHit = false;
+      pl.turnPts = 0;
+      CRICKET_NUMS.forEach(n => { pl.marks[n] = 0; });
+    });
+    m.statusText = `Nouvelle manche — ${m.players[m.turnIdx].name} commence`;
+    renderLiveMatch();
+    queueBotMove();
+    return false;
+  }
+
+  function stepNextPlayer(m) {
+    const cur = m.players[m.turnIdx];
+    flushTurnMilestones(cur);
+    cur.shanghaiMap = { 1: false, 2: false, 3: false };
+    m.dartInTurn = 0;
+    m.turnLog = [];
+
+    const timedModes = ["SHANGHAI", "BOBS27", "HALVE", "HIGHSCORE"];
+    if (timedModes.includes(m.modeKey)) {
+      const cap = m.modeKey === "SHANGHAI" ? 7 : (m.modeKey === "BOBS27" ? 21 : (m.modeKey === "HALVE" ? HALVE_STAGES.length : 7));
+      if (m.turnIdx === m.players.length - 1) {
+        if (m.roundNum >= cap) {
+          let pool = m.players.filter(pl => pl.alive);
+          if (!pool.length) pool = m.players;
+          const top = pool.slice().sort((a, b) => b.score - a.score)[0];
+          endMatch(m, top ? top.name : "—");
+          return true;
+        }
+        m.roundNum += 1;
+      }
+    }
+
+    let next = (m.turnIdx + 1) % m.players.length;
+    let safety = 0;
+    while (!m.players[next].alive && safety < m.players.length) {
+      next = (next + 1) % m.players.length;
+      safety += 1;
+    }
+    m.turnIdx = next;
+    return false;
+  }
+
+  function endMatch(m, winnerName) {
+    clearTimeout(botTimerId);
+    if (!m || m.finished) return;
+    m.finished = true;
+    volleyComplete = false;
+
+    const rows = m.players.map(pl => {
+      const avg3 = pl.dartsCount > 0 ? ((pl.ptsTotal / pl.dartsCount) * 3).toFixed(1) : "0.0";
+      const f9 = pl.f9Darts > 0 ? ((pl.f9Pts / pl.f9Darts) * 3).toFixed(1) : "0.0";
+
+      if (!model.playerStats[pl.name]) {
+        model.playerStats[pl.name] = { games: 0, wins: 0, darts: 0, pts: 0, f9Darts: 0, f9Pts: 0, c100: 0, c140: 0, c180: 0 };
+      }
+      const st = model.playerStats[pl.name];
+      st.games += 1;
+      if (pl.name === winnerName) st.wins += 1;
+      st.darts += pl.dartsCount;
+      st.pts += pl.ptsTotal;
+      st.f9Darts += pl.f9Darts;
+      st.f9Pts += pl.f9Pts;
+      st.c100 += pl.c100;
+      st.c140 += pl.c140;
+      st.c180 += pl.c180;
+
+      return { name: pl.name, avg3, f9, c180: pl.c180 };
+    });
+
+    model.matchHistory.unshift({
+      date: new Date().toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }),
+      mode: m.modeTitle,
+      winner: winnerName,
+      players: rows
+    });
+
+    activeMatch = null;
+    persistStorage();
+
+    speakFr(`Victoire de ${winnerName}`);
+    document.getElementById("resultWinnerTitle").textContent = `Victoire de ${winnerName} !`;
+    document.getElementById("resultModeSub").textContent = m.modeTitle;
+    document.getElementById("resultRowsBox").innerHTML = rows.map(r => `
+      <div class="roster-item"><strong>${esc(r.name)}</strong><span class="muted">Moy: ${r.avg3} · F9: ${r.f9} · 180s: ${r.c180}</span></div>
+    `).join("");
+    document.getElementById("resultModal").classList.add("is-open");
+  }
+
+  function queueBotMove() {
+    clearTimeout(botTimerId);
+    const m = activeMatch;
+    if (!m || m.finished || volleyComplete) return;
+    const p = m.players[m.turnIdx];
+    if (!p || !p.isBot || !p.alive) return;
+    botTimerId = setTimeout(() => {
+      if (!activeMatch || activeMatch.finished || volleyComplete) return;
+      const lvl = p.botLevel || 2;
+      const hitRate = lvl === 1 ? 0.25 : (lvl === 2 ? 0.42 : (lvl === 3 ? 0.62 : 0.80));
+      const triRate = lvl === 1 ? 0.04 : (lvl === 2 ? 0.12 : (lvl === 3 ? 0.25 : 0.42));
+      let seg = 20;
+      let mult = 1;
+
+      if (m.modeKey === "X01") {
+        if (!p.hasEntered) {
+          seg = 20;
+          mult = Math.random() < hitRate ? 2 : 1;
+        } else if (p.score <= 40 && p.score % 2 === 0) {
+          seg = p.score / 2;
+          mult = Math.random() < hitRate ? 2 : 1;
+        } else if (p.score === 50) {
+          seg = 25;
+          mult = Math.random() < hitRate * 0.7 ? 2 : 1;
+        } else {
+          seg = Math.random() < hitRate ? 20 : RING_ORDER[Math.floor(Math.random() * 20)];
+          mult = Math.random() < triRate ? 3 : 1;
+        }
+      } else if (m.modeKey === "CRICKET") {
+        const open = CRICKET_NUMS.filter(n => (p.marks[n] || 0) < 3);
+        const goal = open.length ? open[0] : 20;
+        seg = Math.random() < hitRate ? goal : RING_ORDER[Math.floor(Math.random() * 20)];
+        mult = Math.random() < triRate ? 3 : 1;
+      } else if (m.modeKey === "KILLER") {
+        const foe = m.players.find((o, i) => i !== m.turnIdx && o.alive);
+        seg = p.isKiller && foe ? foe.killerTarget : p.killerTarget;
+        if (Math.random() > hitRate) seg = RING_ORDER[Math.floor(Math.random() * 20)];
+        mult = Math.random() < triRate ? 3 : 1;
+      } else if (m.modeKey === "SHANGHAI") {
+        seg = Math.random() < hitRate ? m.roundNum : RING_ORDER[Math.floor(Math.random() * 20)];
+        mult = Math.random() < triRate ? 3 : 1;
+      } else if (m.modeKey === "BOBS27") {
+        seg = m.roundNum <= 20 ? m.roundNum : 25;
+        mult = Math.random() < hitRate * 0.75 ? 2 : 1;
+      } else if (m.modeKey === "CLOCK") {
+        seg = Math.random() < hitRate ? p.clockTarget : RING_ORDER[Math.floor(Math.random() * 20)];
+        mult = 1;
+      } else {
+        seg = Math.random() < hitRate ? 20 : RING_ORDER[Math.floor(Math.random() * 20)];
+        mult = Math.random() < triRate ? 3 : 1;
+      }
+
+      app.throwDart(seg, mult);
+    }, 620);
+  }
+
+  function renderLiveMatch() {
+    const m = activeMatch;
+    if (!m) return;
+    document.getElementById("liveModeLabel").textContent = m.modeTitle;
+    const roundPrefix = ["SHANGHAI", "BOBS27", "HALVE", "HIGHSCORE"].includes(m.modeKey) ? `Tour ${m.roundNum} · ` : "";
+    document.getElementById("liveStatusLabel").textContent = roundPrefix + m.statusText;
+
+    const activePlayer = m.players[m.turnIdx];
+    const vSum = activePlayer ? activePlayer.turnPts : 0;
+    document.getElementById("volleySumText").textContent = `${vSum} pts`;
+
+    const pill = document.getElementById("volleyStatusPill");
+    const nextBtn = document.getElementById("btnNextTurn");
+    if (volleyComplete) {
+      pill.textContent = "Volée terminée";
+      pill.className = "badge";
+      nextBtn.className = "btn btn-success";
+    } else {
+      const dartNum = Math.min(3, m.dartInTurn + 1);
+      pill.textContent = `Flèche ${dartNum}/3`;
+      pill.className = "badge badge-ok";
+      nextBtn.className = "btn btn-primary";
+    }
+
+    document.getElementById("liveScoreboard").innerHTML = m.players.map((pl, idx) => {
+      const isTurn = idx === m.turnIdx;
+      const avg3 = pl.dartsCount > 0 ? ((pl.ptsTotal / pl.dartsCount) * 3).toFixed(1) : "0.0";
+      const finishTip = (m.modeKey === "X01" && pl.hasEntered && FINISH_MAP[pl.score] && m.outRule !== "Straight Out")
+        ? `<div class="checkout-box">Finish : ${FINISH_MAP[pl.score]}</div>` : "";
+
+      let extra = "";
+      if (m.modeKey === "KILLER") {
+        extra = `<div class="muted" style="font-size:11px;margin-top:3px;">Cible <strong>${pl.killerTarget}</strong> · ${pl.isKiller ? '<strong style="color:var(--danger);">KILLER</strong>' : `Vies ${pl.killerLives}/3`}</div>`;
+      } else if (m.modeKey === "CLOCK") {
+        extra = `<div class="muted" style="font-size:11px;margin-top:3px;">Cible : <strong>${pl.clockTarget === 25 ? "BULL" : pl.clockTarget}</strong></div>`;
+      }
+
+      const dartsBox = isTurn ? `
+        <div class="darts-strip">
+          <div class="dart-slot ${m.turnLog[0] ? "has-dart" : ""}">${m.turnLog[0] || "—"}</div>
+          <div class="dart-slot ${m.turnLog[1] ? "has-dart" : ""}">${m.turnLog[1] || "—"}</div>
+          <div class="dart-slot ${m.turnLog[2] ? "has-dart" : ""}">${m.turnLog[2] || "—"}</div>
+        </div>
+      ` : "";
+
+      return `
+        <div class="score-card ${isTurn ? "is-turn" : ""} ${!pl.alive ? "is-out" : ""}">
+          <div class="flex-between">
+            <div class="flex-row" style="gap:6px;">
+              <span class="avatar-dot" style="width:22px;height:22px;font-size:10px;background:${pl.color}">${esc(pl.name.slice(0, 2).toUpperCase())}</span>
+              <strong style="font-size:13px;">${esc(pl.name)}</strong>
+            </div>
+            ${m.legsNeeded > 1 ? `<span class="badge">L:${pl.legsWon}</span>` : ""}
+          </div>
+          <div class="score-big">${pl.score}</div>
+          <div class="score-sub"><span>Moy: ${avg3}</span><span>Flèches: ${pl.dartsCount}</span></div>
+          ${extra}${finishTip}${dartsBox}
+        </div>
+      `;
+    }).join("");
+
+    const extraBox = document.getElementById("liveExtraBoard");
+    if (m.modeKey === "CRICKET") {
+      const ths = `<th>Cible</th>` + m.players.map(pl => `<th>${esc(pl.name)}</th>`).join("");
+      const trs = CRICKET_NUMS.map(num => {
+        const tds = m.players.map(pl => {
+          const mk = pl.marks[num] || 0;
+          const sym = mk === 0 ? "·" : (mk === 1 ? "/" : (mk === 2 ? "X" : "⊗"));
+          return `<td class="${mk === 3 ? "mark-closed" : ""}">${sym}</td>`;
+        }).join("");
+        return `<tr><td><strong>${num === 25 ? "BULL" : num}</strong></td>${tds}</tr>`;
+      }).join("");
+      extraBox.innerHTML = `<div class="panel" style="padding:10px;"><table class="cricket-tbl"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+    } else if (m.modeKey === "HALVE") {
+      const st = HALVE_STAGES[m.roundNum - 1] || HALVE_STAGES[0];
+      extraBox.innerHTML = `<div class="panel" style="text-align:center;padding:10px;"><span class="muted">Contrat ${m.roundNum}/${HALVE_STAGES.length} :</span> <strong style="color:var(--warning);font-size:16px;">${esc(st.label)}</strong></div>`;
+    } else {
+      extraBox.innerHTML = "";
+    }
+  }
+
+  function buildKeypad() {
+    let out = "";
+    for (let n = 1; n <= 20; n++) {
+      out += `<button type="button" class="seg-key" onclick="app.throwDart(${n}, null)">${n}</button>`;
+    }
+    out += `<button type="button" class="seg-key" onclick="app.throwDart(25, null)">BULL</button>`;
+    document.getElementById("segmentKeypad").innerHTML = out;
+  }
+
+  function buildDartboardSvg() {
+    const svg = document.getElementById("dartboardSvg");
+    if (!svg || svg.childNodes.length > 0) return;
+    const ns = "http://www.w3.org/2000/svg";
+    const make = (tag, attrs) => {
+      const el = document.createElementNS(ns, tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+      return el;
+    };
+    const arc = (rIn, rOut, a1Deg, a2Deg) => {
+      const a1 = (a1Deg - 90) * Math.PI / 180;
+      const a2 = (a2Deg - 90) * Math.PI / 180;
+      const x1 = rOut * Math.cos(a1), y1 = rOut * Math.sin(a1);
+      const x2 = rOut * Math.cos(a2), y2 = rOut * Math.sin(a2);
+      const x3 = rIn * Math.cos(a2), y3 = rIn * Math.sin(a2);
+      const x4 = rIn * Math.cos(a1), y4 = rIn * Math.sin(a1);
+      return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${rOut} ${rOut} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} L ${x3.toFixed(1)} ${y3.toFixed(1)} A ${rIn} ${rIn} 0 0 0 ${x4.toFixed(1)} ${y4.toFixed(1)} Z`;
+    };
+
+    svg.appendChild(make("circle", { cx: 0, cy: 0, r: 212, fill: "#0f172a", stroke: "#334155", "stroke-width": 2 }));
+
+    RING_ORDER.forEach((seg, idx) => {
+      const a1 = idx * 18 - 9;
+      const a2 = idx * 18 + 9;
+      const even = idx % 2 === 0;
+      const sCol = even ? "#111827" : "#f8fafc";
+      const rCol = even ? "#dc2626" : "#16a34a";
+
+      [
+        { r1: 162, r2: 178, mult: 2, fill: rCol },
+        { r1: 106, r2: 162, mult: 1, fill: sCol },
+        { r1: 90, r2: 106, mult: 3, fill: rCol },
+        { r1: 24, r2: 90, mult: 1, fill: sCol }
+      ].forEach(z => {
+        const path = make("path", { d: arc(z.r1, z.r2, a1, a2), fill: z.fill, stroke: "#475569", "stroke-width": "0.8" });
+        path.addEventListener("click", () => app.throwDart(seg, z.mult));
+        svg.appendChild(path);
+      });
+
+      const mid = (idx * 18 - 90) * Math.PI / 180;
+      const lbl = make("text", {
+        x: (195 * Math.cos(mid)).toFixed(1),
+        y: (195 * Math.sin(mid) + 5).toFixed(1),
+        fill: "#f8fafc",
+        "font-size": "13",
+        "font-weight": "800",
+        "text-anchor": "middle"
+      });
+      lbl.textContent = String(seg);
+      svg.appendChild(lbl);
+    });
+
+    const bull25 = make("circle", { cx: 0, cy: 0, r: 24, fill: "#16a34a", stroke: "#475569", "stroke-width": "1" });
+    bull25.addEventListener("click", () => app.throwDart(25, 1));
+    svg.appendChild(bull25);
+
+    const bull50 = make("circle", { cx: 0, cy: 0, r: 11, fill: "#dc2626", stroke: "#475569", "stroke-width": "1" });
+    bull50.addEventListener("click", () => app.throwDart(25, 2));
+    svg.appendChild(bull50);
+  }
+
+  function syncInputSurface() {
+    const svgMode = !!model.prefs.useSvg;
+    document.getElementById("keypadSurface").style.display = svgMode ? "none" : "";
+    document.getElementById("svgSurface").style.display = svgMode ? "flex" : "none";
+    document.getElementById("btnInputMode").textContent = svgMode ? "Clavier" : "Cible SVG";
+    if (svgMode) buildDartboardSvg();
+  }
+
+  document.getElementById("fileLogoPicker").addEventListener("change", ev => {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      model.brand.logo = e.target.result;
+      persistStorage();
+      applyBrand();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById("fileJsonPicker").addEventListener("change", ev => {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (imported && typeof imported === "object") {
+          model = Object.assign(createDefaultModel(), imported);
+          persistStorage();
+          applyBrand();
+          app.renderHome();
+          toast("Sauvegarde importée");
+        }
+      } catch (_) {
+        toast("Fichier JSON invalide");
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  loadStorage();
+  setupPwa();
+  applyBrand();
+  app.renderHome();
+})();
+</script>
+</body>
+</html>
