@@ -30,7 +30,11 @@ jobs:
       - name: Prepare Capacitor WebView project
         run: |
           mkdir -p android-wrapper/www
-          cp slip_darts_v30_complete.html android-wrapper/www/index.html
+          if [ -f slip_darts_v30_complete.html ]; then
+            cp slip_darts_v30_complete.html android-wrapper/www/index.html
+          elif [ -f index.html ]; then
+            cp index.html android-wrapper/www/index.html
+          fi
           cd android-wrapper
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
@@ -42,15 +46,16 @@ jobs:
           npx cap add android
           npx cap copy android
 
-      - name: Configure app name, icon and camera permissions
+      - name: Configure app name and permissions
         run: |
           python3 - << 'EOF'
           from pathlib import Path
-          import xml.etree.ElementTree as ET
 
           manifest_path = Path("android-wrapper/android/app/src/main/AndroidManifest.xml")
           if manifest_path.exists():
               text = manifest_path.read_text(encoding="utf-8")
+              if 'xmlns:android="http://schemas.android.com/apk/res/android"' not in text:
+                  text = text.replace("<manifest ", '<manifest xmlns:android="http://schemas.android.com/apk/res/android" ', 1)
               perms = [
                   '<uses-permission android:name="android.permission.CAMERA" />',
                   '<uses-feature android:name="android.hardware.camera" android:required="false" />',
@@ -58,16 +63,13 @@ jobs:
               ]
               for p in perms:
                   if p not in text:
-                      text = text.replace("<manifest ", "<manifest
-    xmlns:android="http://schemas.android.com/apk/res/android" ", 1) if "xmlns:android" not in text else text
-                      text = text.replace("</manifest>", f"    {p}
-</manifest>")
+                      text = text.replace("</manifest>", f"    {p}\n</manifest>")
               manifest_path.write_text(text, encoding="utf-8")
 
           strings_path = Path("android-wrapper/android/app/src/main/res/values/strings.xml")
           if strings_path.exists():
               s_text = strings_path.read_text(encoding="utf-8")
-              s_text = s_text.replace("SLIP-Darts", "SLIP-Darts")
+              s_text = s_text.replace("Capacitor App", "SLIP-Darts")
               strings_path.write_text(s_text, encoding="utf-8")
           EOF
 
