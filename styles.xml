@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <style name="Theme.SLIP" parent="Theme.AppCompat.NoActionBar">
-        <item name="android:windowBackground">#070514</item>
-        <item name="android:statusBarColor">#070514</item>
-        <item name="android:navigationBarColor">#070514</item>
-    </style>
-</resources>
