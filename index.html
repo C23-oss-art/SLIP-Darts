@@ -36,7 +36,32 @@
   }
 
   body.has-bottom-nav {
-    padding-bottom: max(84px, calc(76px + env(safe-area-inset-bottom, 12px)));
+    padding-bottom: max(86px, calc(78px + env(safe-area-inset-bottom, 12px)));
+  }
+
+  [data-ambiance="pub"] .card,
+  [data-ambiance="pub"] .player-card {
+    border-style: double;
+    border-width: 3px;
+  }
+  [data-ambiance="pub"] .brand-title {
+    letter-spacing: 0.06em;
+    font-style: italic;
+  }
+  [data-ambiance="tv_pro"] .topbar {
+    border-bottom: 2px solid var(--accent);
+  }
+  [data-ambiance="neon"] .btn-primary,
+  [data-ambiance="neon"] .mode-pill.active {
+    box-shadow: 0 0 12px rgba(6, 182, 212, 0.35);
+  }
+  [data-ambiance="carbone"] .card,
+  [data-ambiance="carbone"] .player-card {
+    box-shadow: none;
+  }
+  [data-ambiance="arene"] .card,
+  [data-ambiance="arene"] .player-card {
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
   }
 
   .topbar {
@@ -72,7 +97,9 @@
     color: var(--accent-2);
     flex-shrink: 0;
   }
-  .brand-titles { min-width: 0; }
+  .brand-titles {
+    min-width: 0;
+  }
   .brand-title {
     font-size: 17px;
     font-weight: 800;
@@ -87,14 +114,11 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .badge {
-    font-size: 10px;
-    padding: 2px 6px;
-    border-radius: 999px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--accent-2);
-    font-weight: 800;
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
   }
 
   .container {
@@ -128,7 +152,11 @@
     font-family: inherit;
     width: 100%;
   }
-
+  input[type="color"] {
+    padding: 3px 6px;
+    height: 38px;
+    cursor: pointer;
+  }
   .btn {
     background: var(--surface-2);
     color: var(--text);
@@ -144,6 +172,7 @@
     gap: 6px;
     font-family: inherit;
   }
+  .btn:active { transform: scale(0.98); }
   .btn-primary {
     background: var(--accent);
     border-color: transparent;
@@ -162,6 +191,7 @@
     cursor: pointer;
     margin: 12px 0 14px;
   }
+  .btn-start:active { transform: scale(0.99); }
   .btn-sm { padding: 6px 10px; font-size: 12px; }
   .btn-danger {
     background: rgba(220, 38, 38, 0.16);
@@ -187,6 +217,28 @@
     text-align: center;
   }
   .mode-pill.active {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #ffffff;
+  }
+  .other-modes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .other-mode-btn {
+    padding: 10px 8px;
+    border-radius: calc(var(--radius) * 0.75);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .other-mode-btn.active {
     background: #16a34a;
     border-color: #16a34a;
     color: #ffffff;
@@ -221,7 +273,9 @@
     background: #16a34a;
     cursor: pointer;
   }
-  .config-val-btn.alt { background: #dc2626; }
+  .config-val-btn.alt {
+    background: #dc2626;
+  }
 
   .players-toolbar {
     display: flex;
@@ -242,7 +296,6 @@
   .checkbox-row input {
     width: 18px;
     height: 18px;
-    min-width: 18px;
     accent-color: var(--accent);
   }
   .selected-list {
@@ -263,45 +316,175 @@
 
   .players-board {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
     gap: 10px;
     margin-bottom: 12px;
+  }
+  .players-board.layout-grid {
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  }
+  .players-board.layout-spotlight {
+    grid-template-columns: 1fr;
+  }
+  .players-board.layout-minimal {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   }
   .player-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: var(--card-padding);
+    transition: transform 0.12s ease;
   }
   .player-card.active {
     box-shadow: var(--active-glow);
     border-color: var(--accent-2);
   }
-  .player-card.elim { opacity: 0.45; }
-  .player-name { font-size: 14px; font-weight: 800; display: flex; justify-content: space-between; }
-  .player-score { font-size: 28px; font-weight: 900; margin: 6px 0 2px; }
-  .player-meta { font-size: 12px; color: var(--muted); }
+  .player-card.elim {
+    opacity: 0.45;
+  }
+  .player-name {
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .player-score {
+    font-size: 28px;
+    font-weight: 900;
+    margin: 6px 0 2px;
+    line-height: 1.1;
+  }
+  .player-meta {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .checkout-box {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: calc(var(--radius) * 0.7);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .checkout-tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 800;
+    margin-left: 6px;
+    font-size: 11px;
+  }
+  .darts-strip {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .dart-chip {
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .stat-sub {
+    font-size: 11px;
+    color: var(--muted);
+  }
 
-  .mult-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+  .badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--accent-2);
+    font-weight: 800;
+  }
+
+  .mult-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 8px;
+  }
   .mult-btn {
-    padding: 9px; font-weight: 800; border-radius: calc(var(--radius) * 0.7);
-    border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer;
+    padding: 9px;
+    font-weight: 800;
+    border-radius: calc(var(--radius) * 0.7);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
   }
-  .mult-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .numpad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px; }
+  .mult-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .numpad {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
   .num-btn {
-    padding: 11px 4px; font-size: 14px; font-weight: 800; border-radius: calc(var(--radius) * 0.65);
-    border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer;
+    padding: 11px 4px;
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: calc(var(--radius) * 0.65);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
   }
-  .action-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .num-btn:active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .action-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .camera-box {
+    position: relative;
+    background: #000;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .camera-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center center;
+  }
+  .crosshair {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+    pointer-events: none;
+  }
 
   .bottom-nav {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    min-height: 64px;
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    height: 64px;
     background: var(--surface);
     border-top: 1px solid var(--border);
     display: grid;
@@ -322,8 +505,13 @@
     cursor: pointer;
     padding: 4px 2px;
   }
-  .nav-item.active { color: var(--accent); }
-  .nav-icon { font-size: 16px; line-height: 1; }
+  .nav-item.active {
+    color: var(--accent);
+  }
+  .nav-icon {
+    font-size: 16px;
+    line-height: 1;
+  }
 
   .modal-backdrop {
     position: fixed;
@@ -335,7 +523,9 @@
     padding: 16px;
     z-index: 60;
   }
-  .modal-backdrop.open { display: flex; }
+  .modal-backdrop.open {
+    display: flex;
+  }
   .modal-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -343,17 +533,74 @@
     padding: 18px;
     width: 100%;
     max-width: 440px;
+    max-height: 88vh;
+    overflow-y: auto;
   }
 
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
-  th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th {
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+  }
   .switch-row {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
   }
   .switch-row:last-child { border-bottom: none; }
-  .switch-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+  .switch-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+  }
+
+  body.tv-mode {
+    padding-bottom: 0;
+  }
+  .tv-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 28px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .tv-main {
+    padding: 24px 28px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .tv-grid {
+    display: grid;
+    gap: 18px;
+  }
+  .tv-grid.layout-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .tv-grid.layout-spotlight {
+    grid-template-columns: 1fr;
+  }
+  .tv-grid.layout-minimal {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  }
+  .tv-score {
+    font-size: 48px;
+    font-weight: 900;
+    margin: 8px 0;
+  }
   .muted { color: var(--muted); font-size: 13px; }
   .row-gap { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .mt-1 { margin-top: 8px; }
@@ -362,6 +609,26 @@
 </head>
 <body class="has-bottom-nav">
 
+<!-- ONBOARDING PREMIER LANCEMENT -->
+<div id="onboardingModal" class="modal-backdrop">
+  <div class="modal-card">
+    <h2 style="margin:0 0 6px;">Bienvenue sur SLIP-Darts</h2>
+    <p class="muted" style="margin:0 0 14px;">Configurez votre identité une première fois. Vous pourrez la modifier à tout moment dans Réglages.</p>
+    <div class="section-label">Nom (obligatoire)</div>
+    <input type="text" id="obNameInput" placeholder="Ex. Club des Pommiers" maxlength="40">
+    <div class="section-label mt-2">Sous-titre (optionnel)</div>
+    <input type="text" id="obSubInput" placeholder="Ex. Pommiers-Moulons" maxlength="50">
+    <div class="section-label mt-2">Logo (optionnel)</div>
+    <div class="row-gap">
+      <div id="obLogoPreview" class="brand-logo" style="width:52px;height:52px;">SL</div>
+      <button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById('obLogoFile').click()">Choisir</button>
+      <input type="file" id="obLogoFile" accept="image/*" style="flex:1;font-size:12px;">
+    </div>
+    <button id="obSaveBtn" class="btn btn-primary mt-2" style="width:100%;padding:12px;">Valider et démarrer</button>
+  </div>
+</div>
+
+<!-- MODALE AJOUT JOUEUR -->
 <div id="playerPickerModal" class="modal-backdrop">
   <div class="modal-card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -377,6 +644,7 @@
   </div>
 </div>
 
+<!-- VUE APPLICATION MOBILE -->
 <div id="appShell">
   <header class="topbar">
     <div class="brand-left">
@@ -386,10 +654,13 @@
         <div id="topBrandSub" class="brand-sub">Pommiers-Moulons</div>
       </div>
     </div>
-    <span class="badge">TV</span>
+    <div class="topbar-actions">
+      <span id="tvSyncBadge" class="badge">TV</span>
+    </div>
   </header>
 
   <main class="container">
+    <!-- ONGLET 1 : DÉBUT -->
     <section id="tab-home" class="tab-panel">
       <div class="mode-tabs">
         <button type="button" id="groupBtn-X01" class="mode-pill active" onclick="setGameGroup('X01')">X01</button>
@@ -417,6 +688,7 @@
       </div>
     </section>
 
+    <!-- ONGLET 1B : PARTIE EN COURS -->
     <section id="tab-game" class="tab-panel" style="display:none;">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -424,11 +696,33 @@
             <div id="gameModeTitle" style="font-weight:800;font-size:16px;">Partie</div>
             <div id="gameTurnInfo" class="muted">En attente</div>
           </div>
-          <button type="button" class="btn btn-sm btn-danger" onclick="quitMatchToHome()">Quitter</button>
+          <div class="row-gap">
+            <button type="button" class="btn btn-sm" onclick="toggleCameraPanel()">Caméra</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="quitMatchToHome()">Quitter</button>
+          </div>
         </div>
       </div>
 
-      <div id="gamePlayersBoard" class="players-board"></div>
+      <div id="cameraPanel" class="card" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span class="section-label" style="margin:0;">Caméra cible (locale)</span>
+          <div class="row-gap">
+            <button type="button" class="btn btn-sm btn-primary" onclick="startLocalCamera()">Activer</button>
+            <button type="button" class="btn btn-sm" onclick="stopLocalCamera()">Couper</button>
+          </div>
+        </div>
+        <div class="camera-box">
+          <video id="targetVideo" autoplay playsinline muted></video>
+          <div class="crosshair"></div>
+        </div>
+        <div class="row-gap mt-1">
+          <span class="muted">Zoom</span>
+          <input type="range" id="camZoomRange" min="1" max="3" step="0.1" value="1" oninput="setCameraZoom(this.value)" style="flex:1;">
+          <span id="camZoomLabel" class="muted">1.0x</span>
+        </div>
+      </div>
+
+      <div id="gamePlayersBoard" class="players-board layout-grid"></div>
 
       <div class="card">
         <div class="mult-row">
@@ -445,6 +739,7 @@
       </div>
     </section>
 
+    <!-- ONGLET 2 : JOUEURS -->
     <section id="tab-players" class="tab-panel" style="display:none;">
       <div class="card">
         <div class="section-label">Nouveau joueur</div>
@@ -453,475 +748,4 @@
           <button type="button" class="btn btn-primary" onclick="addRosterPlayer()">Ajouter</button>
         </div>
       </div>
-      <div class="card">
-        <div class="section-label">Carnet des joueurs</div>
-        <div id="rosterList" class="selected-list"></div>
-      </div>
-    </section>
-
-    <section id="tab-stats" class="tab-panel" style="display:none;">
-      <div class="card">
-        <div class="section-label">Statistiques</div>
-        <table>
-          <thead>
-            <tr><th>Joueur</th><th>V / J</th><th>Moy. 3 fl.</th></tr>
-          </thead>
-          <tbody id="statsTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="tab-history" class="tab-panel" style="display:none;">
-      <div class="card">
-        <div class="section-label">Historique des parties</div>
-        <div id="historyList" class="selected-list"></div>
-      </div>
-    </section>
-
-    <section id="tab-settings" class="tab-panel" style="display:none;">
-      <div class="card">
-        <div class="section-label">Identité</div>
-        <label class="muted">Nom</label>
-        <input type="text" id="setBrandTitle" class="mt-1" maxlength="40">
-        <label class="muted mt-2" style="display:block;">Sous-titre</label>
-        <input type="text" id="setBrandSub" class="mt-1" maxlength="50">
-        <label class="muted mt-2" style="display:block;">Logo</label>
-        <div class="row-gap mt-1">
-          <div id="setLogoPreview" class="brand-logo" style="width:44px;height:44px;">SL</div>
-          <button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById('setLogoFile').click()">Choisir</button>
-          <input type="file" id="setLogoFile" accept="image/*" style="flex:1;font-size:12px;">
-        </div>
-        <button type="button" class="btn btn-primary mt-2" onclick="saveBrandFromSettings()">Enregistrer</button>
-      </div>
-      <div class="card">
-        <div class="section-label">Voix FR</div>
-        <div class="switch-row">
-          <span>Annonce vocale des scores</span>
-          <input type="checkbox" id="voiceEnabledCheck" onchange="updateVoiceSettings()">
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
-    <button type="button" id="nav-home" class="nav-item active" onclick="switchTab('home')"><span class="nav-icon">🏠</span><span>Début</span></button>
-    <button type="button" id="nav-players" class="nav-item" onclick="switchTab('players')"><span class="nav-icon">👥</span><span>Joueurs</span></button>
-    <button type="button" id="nav-stats" class="nav-item" onclick="switchTab('stats')"><span class="nav-icon">📊</span><span>Statistiques</span></button>
-    <button type="button" id="nav-history" class="nav-item" onclick="switchTab('history')"><span class="nav-icon">🕒</span><span>Tous les jeux</span></button>
-    <button type="button" id="nav-settings" class="nav-item" onclick="switchTab('settings')"><span class="nav-icon">⚙️</span><span>Réglages</span></button>
-  </nav>
-</div>
-
-<script>
-(function () {
-  var STORAGE_KEY = 'slip_darts_v34_state';
-  var X01_POINTS = ['301', '501', '701'];
-  var OTHER_MODES = ['KILLER', 'MOULIN', 'CHASSE_TRESOR', 'SHANGHAI', 'BOBS_27', 'HALVE_IT', 'AROUND_CLOCK', 'HIGH_SCORE'];
-  var MODE_LABELS = {
-    'KILLER': 'Killer (+3 / -3)',
-    'MOULIN': 'Le Moulin',
-    'CHASSE_TRESOR': 'Chasse au Trésor',
-    'SHANGHAI': 'Shanghai',
-    'BOBS_27': "Bob's 27",
-    'HALVE_IT': 'Halve It',
-    'AROUND_CLOCK': "Tour de l'horloge",
-    'HIGH_SCORE': 'High Score'
-  };
-  var MOULIN_WINGS = [20, 1, 18, 4, 13, 6, 10, 15];
-  var HALVE_TARGETS = [
-    { label: '20', seg: 20, mult: null },
-    { label: '19', seg: 19, mult: null },
-    { label: 'Double', seg: null, mult: 2 },
-    { label: '18', seg: 18, mult: null },
-    { label: '17', seg: 17, mult: null },
-    { label: 'Triple', seg: null, mult: 3 },
-    { label: 'Bull', seg: 25, mult: null }
-  ];
-
-  function defaultStore() {
-    return {
-      brand: { title: 'S.L.I.P.', subtitle: 'Pommiers-Moulons', logoDataUrl: '' },
-      voice: { enabled: true },
-      startConfig: {
-        gameGroup: 'X01',
-        subMode: '501',
-        checkout: 'Straight',
-        sets: 1,
-        legs: 1,
-        randomOrder: false,
-        selectedPlayers: [
-          { id: 'p1', name: 'Joueur 1', isBot: false },
-          { id: 'p2', name: 'Joueur 2', isBot: false }
-        ]
-      },
-      roster: [
-        { id: 'p1', name: 'Joueur 1' },
-        { id: 'p2', name: 'Joueur 2' }
-      ],
-      stats: {},
-      history: [],
-      activeMatch: null
-    };
-  }
-
-  var store = defaultStore();
-  try {
-    var raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      var p = JSON.parse(raw);
-      if (p && typeof p === 'object') {
-        store = Object.assign(defaultStore(), p);
-        store.startConfig = Object.assign(defaultStore().startConfig, p.startConfig || {});
-        if (!Array.isArray(store.startConfig.selectedPlayers) || store.startConfig.selectedPlayers.length === 0) {
-          store.startConfig.selectedPlayers = defaultStore().startConfig.selectedPlayers;
-        }
-      }
-    }
-  } catch (e) {}
-
-  var multiplier = 1;
-
-  function save() {
-    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
-  }
-
-  function esc(s) {
-    return String(s || '').replace(/[&<>"']/g, function (c) {
-      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
-    });
-  }
-
-  function speak(txt) {
-    if (!store.voice.enabled || !txt) return;
-    try {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(String(txt));
-        u.lang = 'fr-FR';
-        window.speechSynthesis.speak(u);
-      }
-    } catch (e) {}
-  }
-
-  window.switchTab = function (tab) {
-    var panels = document.querySelectorAll('.tab-panel');
-    for (var i = 0; i < panels.length; i++) panels[i].style.display = 'none';
-    var navs = document.querySelectorAll('.nav-item');
-    for (var j = 0; j < navs.length; j++) navs[j].classList.remove('active');
-    var el = document.getElementById('tab-' + tab);
-    if (el) el.style.display = '';
-    var nv = document.getElementById('nav-' + tab);
-    if (nv) nv.classList.add('active');
-    if (tab === 'players') renderRoster();
-    if (tab === 'stats') renderStats();
-    if (tab === 'history') renderHistory();
-    if (tab === 'settings') syncSettings();
-  };
-
-  window.setGameGroup = function (grp) {
-    store.startConfig.gameGroup = grp;
-    if (grp === 'X01') store.startConfig.subMode = '501';
-    else if (grp === 'CRICKET') store.startConfig.subMode = 'Standard';
-    else store.startConfig.subMode = 'KILLER';
-    save();
-    renderHome();
-  };
-
-  window.cycleConfigOption = function (key) {
-    var cfg = store.startConfig;
-    if (key === 'points') cfg.subMode = X01_POINTS[(X01_POINTS.indexOf(cfg.subMode) + 1) % X01_POINTS.length];
-    else if (key === 'checkout') cfg.checkout = cfg.checkout === 'Straight' ? 'Double' : 'Straight';
-    else if (key === 'sets') cfg.sets = cfg.sets >= 5 ? 1 : cfg.sets + 1;
-    else if (key === 'legs') cfg.legs = cfg.legs >= 5 ? 1 : cfg.legs + 1;
-    else if (key === 'otherMode') cfg.subMode = OTHER_MODES[(OTHER_MODES.indexOf(cfg.subMode) + 1) % OTHER_MODES.length];
-    save();
-    renderHome();
-  };
-
-  function renderHome() {
-    var cfg = store.startConfig;
-    document.getElementById('groupBtn-X01').classList.toggle('active', cfg.gameGroup === 'X01');
-    document.getElementById('groupBtn-CRICKET').classList.toggle('active', cfg.gameGroup === 'CRICKET');
-    document.getElementById('groupBtn-OTHER').classList.toggle('active', cfg.gameGroup === 'OTHER');
-
-    var grid = document.getElementById('homeConfigGrid');
-    if (cfg.gameGroup === 'X01') {
-      grid.innerHTML =
-        '<div class="config-box"><div class="config-box-title">Points</div><button type="button" class="config-val-btn" onclick="cycleConfigOption(\'points\')">' + esc(cfg.subMode) + '</button></div>' +
-        '<div class="config-box"><div class="config-box-title">Check-Out</div><button type="button" class="config-val-btn ' + (cfg.checkout === 'Double' ? 'alt' : '') + '" onclick="cycleConfigOption(\'checkout\')">' + esc(cfg.checkout) + '</button></div>' +
-        '<div class="config-box"><div class="config-box-title">Sets</div><button type="button" class="config-val-btn" onclick="cycleConfigOption(\'sets\')">' + cfg.sets + '</button></div>' +
-        '<div class="config-box"><div class="config-box-title">Legs</div><button type="button" class="config-val-btn" onclick="cycleConfigOption(\'legs\')">' + cfg.legs + '</button></div>';
-    } else if (cfg.gameGroup === 'CRICKET') {
-      grid.innerHTML =
-        '<div class="config-box"><div class="config-box-title">Mode</div><button type="button" class="config-val-btn">Standard</button></div>' +
-        '<div class="config-box"><div class="config-box-title">Sets</div><button type="button" class="config-val-btn" onclick="cycleConfigOption(\'sets\')">' + cfg.sets + '</button></div>';
-    } else {
-      grid.innerHTML =
-        '<div class="config-box" style="grid-column:span 2;"><div class="config-box-title">Mode</div><button type="button" class="config-val-btn" onclick="cycleConfigOption(\'otherMode\')">' + esc(MODE_LABELS[cfg.subMode] || cfg.subMode) + '</button></div>';
-    }
-
-    document.getElementById('randomOrderCheck').checked = !!cfg.randomOrder;
-    var list = document.getElementById('homeSelectedPlayers');
-    list.innerHTML = cfg.selectedPlayers.map(function (p, i) {
-      return '<div class="selected-item"><span>' + esc(p.name) + (p.isBot ? ' <span class="badge">BOT</span>' : '') + '</span><button type="button" class="btn btn-sm btn-danger" onclick="removeSelectedPlayer(' + i + ')">✕</button></div>';
-    }).join('');
-  }
-
-  window.toggleRandomOrder = function (v) { store.startConfig.randomOrder = !!v; save(); };
-  window.addBotPlayer = function () {
-    var n = store.startConfig.selectedPlayers.filter(function (p) { return p.isBot; }).length + 1;
-    store.startConfig.selectedPlayers.push({ id: 'bot_' + Date.now(), name: 'Bot ' + n, isBot: true });
-    save(); renderHome();
-  };
-  window.removeSelectedPlayer = function (i) {
-    store.startConfig.selectedPlayers.splice(i, 1);
-    save(); renderHome();
-  };
-
-  window.openPlayerPicker = function () {
-    var wrap = document.getElementById('pickerRosterList');
-    wrap.innerHTML = store.roster.map(function (pl) {
-      return '<div class="selected-item"><span>' + esc(pl.name) + '</span><button type="button" class="btn btn-sm btn-primary" onclick="pickRosterPlayer(\'' + pl.id + '\')">Choisir</button></div>';
-    }).join('');
-    document.getElementById('playerPickerModal').classList.add('open');
-  };
-  window.closePlayerPicker = function () { document.getElementById('playerPickerModal').classList.remove('open'); };
-  window.pickRosterPlayer = function (id) {
-    var pl = store.roster.find(function (x) { return x.id === id; });
-    if (pl) { store.startConfig.selectedPlayers.push({ id: pl.id, name: pl.name, isBot: false }); save(); renderHome(); }
-    closePlayerPicker();
-  };
-  window.createAndPickPlayer = function () {
-    var inp = document.getElementById('quickNewPlayerInput');
-    var name = (inp.value || '').trim();
-    if (!name) return;
-    var pl = { id: 'pl_' + Date.now(), name: name };
-    store.roster.push(pl);
-    store.startConfig.selectedPlayers.push({ id: pl.id, name: pl.name, isBot: false });
-    inp.value = '';
-    save(); renderHome(); closePlayerPicker();
-  };
-
-  window.startMatchFromHome = function () {
-    var cfg = store.startConfig;
-    var list = cfg.selectedPlayers.slice();
-    if (!list.length) list.push({ id: 'p1', name: 'Joueur 1', isBot: false });
-    if (cfg.randomOrder) {
-      for (var i = list.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var t = list[i]; list[i] = list[j]; list[j] = t;
-      }
-    }
-    var modeType = cfg.gameGroup === 'X01' ? 'X01' : (cfg.gameGroup === 'CRICKET' ? 'CRICKET' : cfg.subMode);
-    var startPts = modeType === 'X01' ? (parseInt(cfg.subMode, 10) || 501) : (modeType === 'BOBS_27' ? 27 : 0);
-    store.activeMatch = {
-      modeType: modeType,
-      startPoints: startPts,
-      checkout: cfg.checkout,
-      turnIndex: 0,
-      dartsInTurn: 0,
-      turnPoints: 0,
-      lastTurnText: 'Partie démarrée',
-      status: 'playing',
-      players: list.map(function (p, idx) {
-        return {
-          name: p.name,
-          score: startPts,
-          dartsThrown: 0,
-          pointsScored: 0,
-          killerNum: ((idx * 3 + 5) % 20) + 1,
-          killerMeter: 0,
-          clockTarget: 1,
-          moulinWings: [],
-          treasureStep: 0,
-          bobsStep: 0,
-          halveStep: 0,
-          elim: false
-        };
-      }),
-      undoStack: []
-    };
-    multiplier = 1;
-    save();
-    var panels = document.querySelectorAll('.tab-panel');
-    for (var k = 0; k < panels.length; k++) panels[k].style.display = 'none';
-    document.getElementById('tab-game').style.display = '';
-    var pad = document.getElementById('numpadGrid');
-    var h = '';
-    for (var n = 1; n <= 20; n++) h += '<button type="button" class="num-btn" onclick="pressSegment(' + n + ')">' + n + '</button>';
-    h += '<button type="button" class="num-btn" onclick="pressSegment(25)">BULL</button>';
-    pad.innerHTML = h;
-    renderGame();
-  };
-
-  window.quitMatchToHome = function () {
-    store.activeMatch = null;
-    save();
-    window.switchTab('home');
-  };
-
-  window.setMultiplier = function (m) {
-    multiplier = m;
-    document.getElementById('mult1').classList.toggle('active', m === 1);
-    document.getElementById('mult2').classList.toggle('active', m === 2);
-    document.getElementById('mult3').classList.toggle('active', m === 3);
-  };
-
-  window.pressSegment = function (seg) {
-    var m = store.activeMatch;
-    if (!m || m.status !== 'playing') return;
-    m.undoStack.push(JSON.stringify({ players: m.players, turnIndex: m.turnIndex, dartsInTurn: m.dartsInTurn, turnPoints: m.turnPoints, lastTurnText: m.lastTurnText, status: m.status }));
-    var p = m.players[m.turnIndex];
-    var mult = (seg === 25 && multiplier === 3) ? 2 : multiplier;
-    var pts = seg * mult;
-    p.dartsThrown += 1;
-    var spoken = '';
-
-    if (m.modeType === 'X01') {
-      var next = p.score - pts;
-      if (next < 0 || (m.checkout === 'Double' && (next === 1 || (next === 0 && mult !== 2)))) {
-        m.lastTurnText = p.name + ' : Bust';
-        spoken = 'Bust';
-        m.dartsInTurn = 0;
-        m.turnPoints = 0;
-        m.turnIndex = (m.turnIndex + 1) % m.players.length;
-      } else {
-        p.score = next;
-        p.pointsScored += pts;
-        m.turnPoints += pts;
-        m.lastTurnText = p.name + ' : ' + pts + ' (reste ' + p.score + ')';
-        spoken = String(p.score);
-        if (p.score === 0) {
-          m.status = 'done';
-          m.lastTurnText = 'Victoire de ' + p.name;
-          spoken = 'Victoire de ' + p.name;
-        }
-      }
-    } else if (m.modeType === 'MOULIN') {
-      if (seg === 25 && p.moulinWings.length >= 8) {
-        p.score += 50; m.status = 'done'; m.lastTurnText = 'Victoire de ' + p.name; spoken = 'Victoire de ' + p.name;
-      } else if (MOULIN_WINGS.indexOf(seg) !== -1 && p.moulinWings.indexOf(seg) === -1) {
-        p.moulinWings.push(seg); p.score += pts; m.lastTurnText = p.name + ' : aile ' + seg + ' (' + p.moulinWings.length + '/8)'; spoken = p.moulinWings.length + ' sur 8';
-      } else {
-        m.lastTurnText = p.name + ' : ' + pts; spoken = String(p.score);
-      }
-    } else {
-      p.score += pts;
-      p.pointsScored += pts;
-      m.turnPoints += pts;
-      m.lastTurnText = p.name + ' : +' + pts + ' (' + p.score + ')';
-      spoken = String(p.score);
-    }
-
-    if (m.status === 'playing' && m.turnIndex === m.players.indexOf(p)) {
-      m.dartsInTurn += 1;
-      if (m.dartsInTurn >= 3) {
-        m.dartsInTurn = 0;
-        m.turnPoints = 0;
-        m.turnIndex = (m.turnIndex + 1) % m.players.length;
-      }
-    }
-    setMultiplier(1);
-    save();
-    renderGame();
-    speak(spoken);
-  };
-
-  window.missDart = function () { window.pressSegment(0); };
-  window.nextPlayerTurn = function () {
-    var m = store.activeMatch;
-    if (!m) return;
-    m.dartsInTurn = 0; m.turnPoints = 0; m.turnIndex = (m.turnIndex + 1) % m.players.length;
-    save(); renderGame();
-  };
-  window.undoDart = function () {
-    var m = store.activeMatch;
-    if (!m || !m.undoStack.length) return;
-    var s = JSON.parse(m.undoStack.pop());
-    m.players = s.players; m.turnIndex = s.turnIndex; m.dartsInTurn = s.dartsInTurn; m.turnPoints = s.turnPoints; m.lastTurnText = s.lastTurnText; m.status = s.status;
-    save(); renderGame();
-  };
-
-  function renderGame() {
-    var m = store.activeMatch;
-    if (!m) return;
-    var p = m.players[m.turnIndex];
-    document.getElementById('gameModeTitle').textContent = MODE_LABELS[m.modeType] || m.modeType;
-    document.getElementById('gameTurnInfo').textContent = (p ? 'Tour : ' + p.name + ' (' + m.dartsInTurn + '/3) • ' : '') + (m.lastTurnText || '');
-    document.getElementById('gamePlayersBoard').innerHTML = m.players.map(function (pl, idx) {
-      var val = m.modeType === 'MOULIN' ? (pl.moulinWings.length + '/8') : pl.score;
-      var avg = pl.dartsThrown > 0 ? (pl.pointsScored / pl.dartsThrown * 3).toFixed(1) : '0.0';
-      return '<div class="player-card ' + (idx === m.turnIndex && m.status === 'playing' ? 'active' : '') + '"><div class="player-name">' + esc(pl.name) + '</div><div class="player-score">' + val + '</div><div class="player-meta">Moy: ' + avg + '</div></div>';
-    }).join('');
-  }
-
-  window.addRosterPlayer = function () {
-    var inp = document.getElementById('rosterNameInput');
-    var n = (inp.value || '').trim();
-    if (!n) return;
-    store.roster.push({ id: 'pl_' + Date.now(), name: n });
-    inp.value = ''; save(); renderRoster();
-  };
-  window.deleteRosterPlayer = function (id) {
-    store.roster = store.roster.filter(function (p) { return p.id !== id; });
-    save(); renderRoster();
-  };
-  function renderRoster() {
-    document.getElementById('rosterList').innerHTML = store.roster.map(function (p) {
-      return '<div class="selected-item"><span>' + esc(p.name) + '</span><button type="button" class="btn btn-sm btn-danger" onclick="deleteRosterPlayer(\'' + p.id + '\')">Supprimer</button></div>';
-    }).join('');
-  }
-  function renderStats() {
-    var names = Object.keys(store.stats);
-    document.getElementById('statsTableBody').innerHTML = names.length ? names.map(function (n) {
-      var s = store.stats[n];
-      return '<tr><td>' + esc(n) + '</td><td>' + (s.wins || 0) + ' / ' + (s.games || 0) + '</td><td>' + (s.avg3 || '0.0') + '</td></tr>';
-    }).join('') : '<tr><td colspan="3" class="muted">Aucune statistique</td></tr>';
-  }
-  function renderHistory() {
-    document.getElementById('historyList').innerHTML = store.history.length ? store.history.map(function (h) {
-      return '<div class="selected-item"><span>' + esc(h.mode) + ' — ' + esc(h.winnerName) + '</span></div>';
-    }).join('') : '<div class="muted">Aucune partie enregistrée</div>';
-  }
-  function syncSettings() {
-    document.getElementById('setBrandTitle').value = store.brand.title;
-    document.getElementById('setBrandSub').value = store.brand.subtitle;
-    document.getElementById('voiceEnabledCheck').checked = !!store.voice.enabled;
-  }
-  window.saveBrandFromSettings = function () {
-    store.brand.title = (document.getElementById('setBrandTitle').value || 'S.L.I.P.').trim();
-    store.brand.subtitle = (document.getElementById('setBrandSub').value || '').trim();
-    document.getElementById('topBrandTitle').textContent = store.brand.title;
-    document.getElementById('topBrandSub').textContent = store.brand.subtitle;
-    save();
-  };
-  window.updateVoiceSettings = function () {
-    store.voice.enabled = !!document.getElementById('voiceEnabledCheck').checked;
-    save();
-  };
-  var setLogoEl = document.getElementById('setLogoFile');
-  if (setLogoEl) {
-    setLogoEl.addEventListener('change', function (e) {
-      var f = e.target.files && e.target.files[0];
-      if (!f) return;
-      var r = new FileReader();
-      r.onload = function (ev) {
-        store.brand.logoDataUrl = ev.target.result;
-        document.getElementById('topBrandLogo').innerHTML = '<img src="' + ev.target.result + '" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">';
-        document.getElementById('setLogoPreview').innerHTML = '<img src="' + ev.target.result + '" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">';
-        save();
-      };
-      r.readAsDataURL(f);
-    });
-  }
-
-  document.getElementById('topBrandTitle').textContent = store.brand.title;
-  document.getElementById('topBrandSub').textContent = store.brand.subtitle;
-  if (store.brand.logoDataUrl) {
-    document.getElementById('topBrandLogo').innerHTML = '<img src="' + store.brand.logoDataUrl + '" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">';
-  }
-  renderHome();
-})();
-</script>
-</body>
-</html>
+      <div class="c
