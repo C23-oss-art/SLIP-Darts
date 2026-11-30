@@ -13,10 +13,14 @@
     --muted: #8fa4c7;
     --accent: #2563eb;
     --accent-2: #eab308;
-    --border: rgba(148, 163, 184, 0.22);
+    --border: rgba(148, 163, 184, 0.24);
     --radius: 12px;
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  * {
+    box-sizing: border-box;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(37, 99, 235, 0.25);
+  }
   html, body {
     margin: 0;
     padding: 0;
@@ -33,6 +37,9 @@
     padding: 12px 16px;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 20;
   }
   .brand-left { display: flex; align-items: center; gap: 10px; }
   .brand-logo {
@@ -52,7 +59,7 @@
   .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
   .mode-pill {
     background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-    padding: 11px 8px; font-size: 14px; font-weight: 700; color: var(--text); cursor: pointer;
+    padding: 12px 8px; font-size: 14px; font-weight: 700; color: var(--text); cursor: pointer;
   }
   .mode-pill.active { background: #16a34a; border-color: #16a34a; color: #fff; }
   .config-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -62,18 +69,18 @@
   }
   .config-box-title { font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
   .config-val-btn {
-    width: 100%; padding: 10px 8px; border-radius: 9px; border: none;
+    width: 100%; padding: 11px 8px; border-radius: 9px; border: none;
     font-size: 14px; font-weight: 800; color: #fff; background: #16a34a; cursor: pointer;
   }
   .config-val-btn.alt { background: #dc2626; }
   .other-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
   .other-btn {
-    padding: 10px 8px; border-radius: 9px; border: 1px solid var(--border);
+    padding: 11px 8px; border-radius: 9px; border: 1px solid var(--border);
     background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer;
   }
   .other-btn.active { background: #16a34a; border-color: #16a34a; color: #fff; }
   .btn-start {
-    width: 100%; padding: 14px; font-size: 16px; font-weight: 800; letter-spacing: 0.05em;
+    width: 100%; padding: 15px; font-size: 16px; font-weight: 800; letter-spacing: 0.05em;
     background: #dc2626; color: #fff; border: none; border-radius: 12px; cursor: pointer; margin: 12px 0 14px;
   }
   .card {
@@ -94,41 +101,41 @@
   }
   .btn {
     background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 9px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+    border-radius: 9px; padding: 9px 13px; font-size: 13px; font-weight: 700; cursor: pointer;
   }
   .btn-primary { background: var(--accent); border-color: transparent; color: #fff; }
-  .btn-sm { padding: 6px 10px; font-size: 12px; }
-  .btn-danger { background: rgba(220, 38, 38, 0.18); border-color: rgba(220, 38, 38, 0.45); color: #fca5a5; }
+  .btn-sm { padding: 7px 11px; font-size: 12px; }
+  .btn-danger { background: rgba(220, 38, 38, 0.2); border-color: rgba(220, 38, 38, 0.5); color: #fca5a5; }
   .row-gap { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .mt-1 { margin-top: 8px; }
   .mt-2 { margin-top: 14px; }
   .muted { color: var(--muted); font-size: 13px; }
   input[type="text"], select {
     background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 9px; padding: 9px 11px; font-size: 14px; width: 100%;
+    border-radius: 9px; padding: 10px 12px; font-size: 14px; width: 100%;
   }
   .players-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 12px; }
   .player-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
   .player-card.active { border-color: var(--accent-2); box-shadow: 0 0 0 2px var(--accent-2); }
   .player-score { font-size: 28px; font-weight: 900; margin: 6px 0; }
   .mult-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
-  .mult-btn { padding: 9px; font-weight: 800; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
+  .mult-btn { padding: 10px; font-weight: 800; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
   .mult-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
   .numpad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px; }
-  .num-btn { padding: 11px 4px; font-size: 14px; font-weight: 800; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
+  .num-btn { padding: 12px 4px; font-size: 14px; font-weight: 800; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
   .action-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .switch-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .switch-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
   .switch-row:last-child { border-bottom: none; }
-  .switch-row input[type="checkbox"] { width: 18px; height: 18px; }
+  .switch-row input[type="checkbox"] { width: 20px; height: 20px; }
   .bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
+    position: fixed; bottom: 0; left: 0; right: 0; height: 66px;
     background: var(--surface); border-top: 1px solid var(--border);
-    display: grid; grid-template-columns: repeat(5, 1fr); z-index: 30;
+    display: grid; grid-template-columns: repeat(5, 1fr); z-index: 40;
   }
   .nav-item {
     background: none; border: none; color: var(--muted);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 3px; font-size: 10px; font-weight: 700; cursor: pointer;
+    gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer;
   }
   .nav-item.active { color: var(--accent); }
   .modal-backdrop {
@@ -163,7 +170,7 @@
       <div id="topSub" class="brand-sub">Pommiers-Moulons</div>
     </div>
   </div>
-  <span class="badge">TV</span>
+  <span id="statusBadge" class="badge">PRÊT</span>
 </header>
 
 <main class="container">
@@ -234,13 +241,15 @@
   <section id="tab-stats" class="tab-panel" style="display:none;">
     <div class="card">
       <div class="section-label">Statistiques</div>
-      <div id="statsBox" class="muted">Aucune statistique enregistrée.</div>
+      <div id="statsBox" class="muted">Aucune partie terminée pour le moment.</div>
     </div>
   </section>
 
   <section id="tab-history" class="tab-panel" style="display:none;">
     <div class="card">
-      <div class="section-label">Historique</div>
+      <div class="section-label">Tous les jeux disponibles</div>
+      <div id="allModesBox" class="other-grid" style="margin-bottom:14px;"></div>
+      <div class="section-label">Historique des parties</div>
       <div id="historyBox" class="muted">Aucune partie enregistrée.</div>
     </div>
   </section>
@@ -270,6 +279,14 @@
         <span>Autokill (Killer +3 / -3)</span>
         <input type="checkbox" id="autokillCheck" onchange="savePrefs()">
       </div>
+      <div class="switch-row">
+        <span>Afficher le badge TV</span>
+        <input type="checkbox" id="tvBadgeCheck" onchange="savePrefs()">
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-label">Maintenance</div>
+      <button type="button" class="btn btn-danger" onclick="resetAppData()">Réinitialiser les données locales</button>
     </div>
   </section>
 </main>
@@ -284,7 +301,7 @@
 
 <script>
 (function() {
-  var KEY = 'slip_darts_v36_state';
+  var KEY = 'slip_darts_v37_state';
   var MODES = {
     KILLER: 'Killer (+3 / -3)',
     MOULIN: 'Le Moulin',
@@ -298,30 +315,33 @@
   var MODE_KEYS = Object.keys(MODES);
   var PTS_LIST = ['301', '501', '701'];
 
-  var state = {
-    brand: { title: 'S.L.I.P.', subtitle: 'Pommiers-Moulons', logo: '' },
-    prefs: { voice: true, autokill: false },
-    cfg: {
-      group: 'X01',
-      pts: '501',
-      checkout: 'Straight',
-      sets: 1,
-      legs: 1,
-      other: 'KILLER',
-      random: false,
-      players: [
-        { name: 'Joueur 1', bot: false },
-        { name: 'Joueur 2', bot: false }
-      ]
-    },
-    roster: [{ name: 'Joueur 1' }, { name: 'Joueur 2' }],
-    history: [],
-    match: null
-  };
+  function defaultState() {
+    return {
+      brand: { title: 'S.L.I.P.', subtitle: 'Pommiers-Moulons', logo: '' },
+      prefs: { voice: true, autokill: false, showTvBadge: true },
+      cfg: {
+        group: 'X01',
+        pts: '501',
+        checkout: 'Straight',
+        sets: 1,
+        legs: 1,
+        other: 'KILLER',
+        random: false,
+        players: [
+          { name: 'Joueur 1', bot: false },
+          { name: 'Joueur 2', bot: false }
+        ]
+      },
+      roster: [{ name: 'Joueur 1' }, { name: 'Joueur 2' }],
+      history: [],
+      match: null
+    };
+  }
 
+  var state = defaultState();
   try {
     var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (saved) {
+    if (saved && typeof saved === 'object') {
       state.brand = Object.assign(state.brand, saved.brand || {});
       state.prefs = Object.assign(state.prefs, saved.prefs || {});
       state.cfg = Object.assign(state.cfg, saved.cfg || {});
@@ -331,12 +351,12 @@
       if (Array.isArray(saved.roster) && saved.roster.length) state.roster = saved.roster;
       if (Array.isArray(saved.history)) state.history = saved.history;
     }
-  } catch(e) {}
+  } catch (e) {}
 
   var mult = 1;
 
   function persist() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
   }
 
   function say(t) {
@@ -348,7 +368,7 @@
         u.lang = 'fr-FR';
         window.speechSynthesis.speak(u);
       }
-    } catch(e) {}
+    } catch (e) {}
   }
 
   window.showTab = function(name) {
@@ -411,7 +431,7 @@
         '<div class="config-box"><div class="config-box-title">Sets</div><button type="button" class="config-val-btn" onclick="cycleSets()">' + state.cfg.sets + '</button></div>';
     } else {
       var btns = MODE_KEYS.map(function(k) {
-        return '<button type="button" class="other-btn ' + (state.cfg.other === k ? 'active' : '') + '" onclick="pickOther(\'' + k + '\')">' + MODES[k] + '</button>';
+        return '<button type="button" class="other-btn ' + (state.cfg.other === k ? 'active' : '') + '" onclick="pickOther('' + k + '')">' + MODES[k] + '</button>';
       }).join('');
       grid.innerHTML =
         '<div class="config-box" style="grid-column:span 2;text-align:left;">' +
@@ -419,19 +439,4 @@
         '<div class="other-grid">' + btns + '</div></div>';
     }
 
-    document.getElementById('randomCheck').checked = !!state.cfg.random;
-    document.getElementById('homeSelectedPlayers').innerHTML = state.cfg.players.map(function(p, idx) {
-      return '<div class="selected-item"><span>' + p.name + (p.bot ? ' <span class="badge">BOT</span>' : '') + '</span>' +
-        '<button type="button" class="btn btn-sm btn-danger" onclick="delSelected(' + idx + ')">✕</button></div>';
-    }).join('');
-  }
-
-  window.toggleRandom = function(v) { state.cfg.random = !!v; persist(); };
-  window.addBot = function() {
-    var n = state.cfg.players.filter(function(p) { return p.bot; }).length + 1;
-    state.cfg.players.push({ name: 'Bot ' + n, bot: true });
-    persist(); renderHome();
-  };
-  window.delSelected = function(i) {
-    state.cfg.players.splice(i, 1);
-    pers
+  
