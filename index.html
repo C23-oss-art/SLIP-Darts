@@ -2,937 +2,756 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#0b101b">
-<title>SLIP-Darts PWA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>SLIP-Darts Studio — Refonte PWA</title>
 <style>
   :root {
-    --bg: #0b101b;
-    --surface: #131c2e;
-    --surface-2: #1a2740;
-    --text: #f3f7ff;
-    --muted: #8fa4c7;
-    --accent: #2563eb;
-    --accent-2: #eab308;
-    --ok: #16a34a;
-    --danger: #dc2626;
-    --border: rgba(148, 163, 184, 0.24);
+    --bg: #070b14;
+    --surface: #0e1525;
+    --surface-2: #152038;
+    --surface-3: #1d2c4d;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-soft: rgba(59, 130, 246, 0.16);
+    --success: #10b981;
+    --success-soft: rgba(16, 185, 129, 0.16);
+    --warning: #f59e0b;
+    --warning-soft: rgba(245, 158, 11, 0.16);
+    --danger: #ef4444;
+    --danger-soft: rgba(239, 68, 68, 0.16);
+    --line: rgba(148, 163, 184, 0.16);
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
-  * { box-sizing: border-box; touch-action: manipulation; -webkit-tap-highlight-color: rgba(37,99,235,0.25); }
+
+  * {
+    box-sizing: border-box;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   html, body {
-    margin: 0; padding: 0; background: var(--bg); color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    min-height: 100vh; padding-bottom: 84px;
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    min-height: 100vh;
+    padding-bottom: 84px;
+    overflow-x: hidden;
   }
-  .topbar {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
-    position: sticky; top: 0; z-index: 20;
+
+  /* HEADER */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    background: rgba(14, 21, 37, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
   }
-  .brand-left { display: flex; align-items: center; gap: 10px; }
-  .brand-logo {
-    width: 38px; height: 38px; border-radius: 10px; background: var(--surface-2);
-    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 13px; color: var(--accent-2); overflow: hidden;
+
+  .brand-box {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
   }
-  .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
-  .brand-title { font-size: 17px; font-weight: 800; }
-  .brand-sub { font-size: 12px; color: var(--muted); }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #0f172a);
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 14px;
+    color: var(--warning);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .brand-name {
+    font-size: 16px;
+    font-weight: 900;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-tagline {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .badge {
-    font-size: 11px; padding: 3px 8px; border-radius: 999px; background: var(--surface-2);
-    border: 1px solid var(--border); color: var(--accent-2); font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--warning-soft);
+    color: var(--warning);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    white-space: nowrap;
   }
-  .container { max-width: 760px; margin: 0 auto; padding: 14px 16px; }
-  .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-  .mode-pill {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-    padding: 11px 8px; font-size: 13px; font-weight: 700; color: var(--text); cursor: pointer;
+
+  .badge-ok {
+    background: var(--success-soft);
+    color: #6ee7b7;
+    border-color: rgba(16, 185, 129, 0.35);
   }
-  .mode-pill.active { background: var(--ok); border-color: var(--ok); color: #fff; }
-  .config-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .config-box {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    padding: 10px; text-align: center;
+
+  /* MAIN LAYOUT */
+  .app-main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 14px 16px;
   }
-  .config-box-title { font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
-  .config-val-btn {
-    width: 100%; padding: 10px 8px; border-radius: 9px; border: none;
-    font-size: 13px; font-weight: 800; color: #fff; background: var(--ok); cursor: pointer;
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    margin-bottom: 12px;
   }
-  .config-val-btn.alt { background: var(--accent); }
-  .other-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
-  .other-btn {
-    padding: 10px 8px; border-radius: 9px; border: 1px solid var(--border);
-    background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer;
+
+  .panel-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
   }
-  .other-btn.active { background: var(--ok); border-color: var(--ok); color: #fff; }
-  .btn-start {
-    width: 100%; padding: 15px; font-size: 16px; font-weight: 800; letter-spacing: 0.05em;
-    background: var(--danger); color: #fff; border: none; border-radius: 12px; cursor: pointer; margin: 12px 0 14px;
+
+  .flex-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
-  .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    padding: 14px; margin-bottom: 12px;
+
+  .flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
   }
-  .players-toolbar {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
-  }
-  .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
-  .checkbox-row input { width: 18px; height: 18px; }
-  .section-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-  .selected-list { display: flex; flex-direction: column; gap: 8px; }
-  .selected-item {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px 12px; font-weight: 700;
-  }
+
+  .mt-8 { margin-top: 8px; }
+  .mt-12 { margin-top: 12px; }
+  .mt-16 { margin-top: 16px; }
+  .muted { color: var(--text-muted); font-size: 13px; }
+
+  /* BUTTONS & FORM CONTROLS */
   .btn {
-    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 9px; padding: 9px 13px; font-size: 13px; font-weight: 700; cursor: pointer;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.06s ease, background 0.15s ease;
   }
-  .btn-primary { background: var(--accent); border-color: transparent; color: #fff; }
-  .btn-sm { padding: 7px 11px; font-size: 12px; }
-  .btn-danger { background: rgba(220,38,38,0.2); border-color: rgba(220,38,38,0.5); color: #fca5a5; }
-  .row-gap { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .mt-1 { margin-top: 8px; }
-  .mt-2 { margin-top: 14px; }
-  .muted { color: var(--muted); font-size: 13px; }
-  input[type="text"] {
-    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-    border-radius: 9px; padding: 10px 12px; font-size: 14px; width: 100%;
+
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--primary); border-color: transparent; color: #fff; }
+  .btn-success { background: var(--success); border-color: transparent; color: #fff; }
+  .btn-danger { background: var(--danger-soft); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+  .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: var(--radius-sm); }
+
+  .cta-start {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.25);
+    margin: 10px 0 14px;
   }
-  .players-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
-  .player-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
-  .player-card.active { border-color: var(--accent-2); box-shadow: 0 0 0 2px var(--accent-2); }
-  .player-score { font-size: 26px; font-weight: 900; margin: 4px 0; }
-  .mult-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
-  .mult-btn { padding: 10px; font-weight: 800; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
-  .mult-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .numpad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px; }
-  .num-btn { padding: 12px 4px; font-size: 14px; font-weight: 800; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
-  .action-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .switch-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
-  .switch-row:last-child { border-bottom: none; }
-  .switch-row input[type="checkbox"] { width: 20px; height: 20px; }
-  .bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0; height: 66px;
-    background: var(--surface); border-top: 1px solid var(--border);
-    display: grid; grid-template-columns: repeat(5, 1fr); z-index: 40;
+
+  .cta-start:active { transform: scale(0.985); }
+
+  input[type="text"], select {
+    width: 100%;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    font-size: 14px;
+    outline: none;
   }
-  .nav-item {
-    background: none; border: none; color: var(--muted);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer;
+
+  input[type="text"]:focus, select:focus { border-color: var(--primary); }
+
+  /* MODE SELECTOR */
+  .mode-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
   }
-  .nav-item.active { color: var(--accent); }
-  .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none;
-    align-items: center; justify-content: center; padding: 16px; z-index: 60;
+
+  .mode-btn {
+    padding: 12px 8px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
   }
-  .modal-backdrop.open { display: flex; }
-  .modal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; width: 100%; max-width: 420px; }
-  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
-  th, td { border: 1px solid var(--border); padding: 5px; text-align: center; }
-  th { background: var(--surface-2); color: var(--muted); }
+
+  .mode-btn.is-active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  .config-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .config-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 11px;
+    text-align: center;
+  }
+
+  .config-title {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 7px;
+  }
+
+  .config-val-btn {
+    width: 100%;
+    padding: 11px 8px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--surface-3);
+    cursor: pointer;
+  }
+
+  .config-val-btn.tone-green { background: var(--success); }
+  .config-val-btn.tone-blue { background: var(--primary); }
+  .config-val-btn.tone-amber { background: #d97706; }
+
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .game-option {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 11px 10px;
+    text-align: left;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .game-option.is-active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+  }
+
+  .game-option-name { font-size: 13px; font-weight: 800; }
+  .game-option-desc { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+  /* PLAYER CARDS & SCOREBOARD */
+  .roster-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+
+  .roster-item:last-child { margin-bottom: 0; }
+
+  .avatar-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .score-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 12px;
+  }
+
+  .score-card.is-turn {
+    border-color: var(--warning);
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+    background: linear-gradient(180deg, #1a2744, #0e1525);
+  }
+
+  .score-card.is-out { opacity: 0.45; }
+
+  .score-big {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 6px 0 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .score-sub {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .checkout-box {
+    margin-top: 7px;
+    padding: 5px 8px;
+    border-radius: var(--radius-sm);
+    background: var(--success-soft);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #6ee7b7;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .darts-strip {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .dart-slot {
+    flex: 1;
+    text-align: center;
+    padding: 5px 4px;
+    border-radius: 7px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-muted);
+  }
+
+  .dart-slot.has-dart {
+    color: var(--text);
+    border-color: rgba(96, 165, 250, 0.45);
+  }
+
+  /* INPUT PAD & SVG BOARD */
+  .mult-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .mult-key {
+    padding: 11px 6px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .mult-key.m1 { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .mult-key.m2 { background: var(--success); border-color: var(--success); color: #fff; }
+  .mult-key.m3 { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+  .seg-pad {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .seg-key {
+    padding: 13px 4px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .seg-key:active { background: var(--primary); color: #fff; }
+
+  .actions-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .svg-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  #dartboardSvg {
+    width: 100%;
+    max-width: 336px;
+    height: auto;
+    cursor: pointer;
+  }
+
+  /* CRICKET & STATS */
+  .cricket-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .cricket-tbl th, .cricket-tbl td {
+    border: 1px solid var(--line);
+    padding: 7px 6px;
+    text-align: center;
+  }
+
+  .cricket-tbl th {
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  .mark-closed { color: var(--success); font-weight: 900; }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .stat-cell {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 8px;
+    text-align: center;
+  }
+
+  .stat-num { font-size: 16px; font-weight: 900; }
+  .stat-lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; }
+
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+
+  .setting-row:last-child { border-bottom: none; }
+  .setting-row input[type="checkbox"] { width: 20px; height: 20px; }
+
+  /* BOTTOM NAV */
+  .tab-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 68px;
+    background: rgba(14, 21, 37, 0.96);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    z-index: 40;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .tab-btn.is-active { color: var(--primary); }
+
+  /* MODAL & TOAST */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 70;
+  }
+
+  .overlay.is-open { display: flex; }
+
+  .dialog {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    width: 100%;
+    max-width: 440px;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .toast-banner {
+    position: fixed;
+    top: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface-3);
+    border: 1px solid var(--warning);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    z-index: 80;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .toast-banner.is-visible { opacity: 1; }
 </style>
 </head>
 <body>
-<div id="playerPickerModal" class="modal-backdrop">
-  <div class="modal-card">
-    <div class="row-gap" style="justify-content:space-between;margin-bottom:10px;">
-      <strong>Ajouter un joueur</strong>
-      <button type="button" class="btn btn-sm" onclick="closePicker()">Fermer</button>
+
+<div id="toastBanner" class="toast-banner"></div>
+
+<!-- MODAL: ADD PLAYER OR BOT -->
+<div id="participantModal" class="overlay">
+  <div class="dialog">
+    <div class="flex-between" style="margin-bottom:12px;">
+      <strong style="font-size:16px;">Ajouter un participant</strong>
+      <button type="button" class="btn btn-sm" onclick="app.closeParticipantModal()">Fermer</button>
     </div>
-    <div class="row-gap">
-      <input type="text" id="pickerInput" placeholder="Nom du joueur" style="flex:1;">
-      <button type="button" class="btn btn-primary btn-sm" onclick="addNewFromPicker()">Créer</button>
+
+    <div class="panel-label">Nouveau joueur</div>
+    <div class="flex-row">
+      <input type="text" id="modalPlayerName" placeholder="Prénom ou pseudo" style="flex:1;">
+      <button type="button" class="btn btn-primary btn-sm" onclick="app.createPlayerFromModal()">Créer</button>
     </div>
-    <div class="section-label mt-2">Carnet</div>
-    <div id="pickerList" class="selected-list"></div>
+
+    <div class="panel-label mt-16">Ajouter un Bot IA</div>
+    <div class="flex-row">
+      <select id="modalBotLevel" style="flex:1;">
+        <option value="1">Bot Débutant (~35 moy.)</option>
+        <option value="2" selected>Bot Club (~50 moy.)</option>
+        <option value="3">Bot Compétition (~68 moy.)</option>
+        <option value="4">Bot Pro (~85 moy.)</option>
+      </select>
+      <button type="button" class="btn btn-success btn-sm" onclick="app.addBotFromModal()">+ Bot</button>
+    </div>
+
+    <div class="panel-label mt-16">Carnet existant</div>
+    <div id="modalRosterBox"></div>
   </div>
 </div>
 
-<header class="topbar">
-  <div class="brand-left">
-    <div id="topLogo" class="brand-logo">SL</div>
-    <div>
-      <div id="topTitle" class="brand-title">S.L.I.P.</div>
-      <div id="topSub" class="brand-sub">PWA Fléchettes</div>
+<!-- MODAL: MATCH RESULT -->
+<div id="resultModal" class="overlay">
+  <div class="dialog" style="text-align:center;">
+    <div style="font-size:40px;margin-bottom:6px;">🏆</div>
+    <div id="resultWinnerTitle" style="font-size:20px;font-weight:900;color:var(--warning);">Victoire !</div>
+    <div id="resultModeSub" class="muted mt-8">Résumé de la partie</div>
+    <div id="resultRowsBox" class="mt-12" style="text-align:left;"></div>
+    <div class="flex-row mt-16" style="justify-content:center;">
+      <button type="button" class="btn btn-primary" onclick="app.rematch()">Revanche</button>
+      <button type="button" class="btn btn-success" onclick="app.finishResultToHome()">Accueil</button>
     </div>
   </div>
-  <span id="statusBadge" class="badge">PWA PRÊT</span>
+</div>
+
+<header class="app-header">
+  <div class="brand-box">
+    <div id="headerLogo" class="brand-mark">SD</div>
+    <div style="min-width:0;">
+      <div id="headerTitle" class="brand-name">SLIP-Darts Studio</div>
+      <div id="headerSub" class="brand-tagline">Refonte PWA • Scorer &amp; Stats</div>
+    </div>
+  </div>
+  <span id="pwaStatusBadge" class="badge badge-ok">PWA READY</span>
 </header>
 
-<main class="container">
-  <section id="tab-home" class="tab-panel">
-    <div class="mode-tabs">
-      <button type="button" id="btn-X01" class="mode-pill active" onclick="setGroup('X01')">X01</button>
-      <button type="button" id="btn-CRICKET" class="mode-pill" onclick="setGroup('CRICKET')">Cricket</button>
-      <button type="button" id="btn-OTHER" class="mode-pill" onclick="setGroup('OTHER')">Autres jeux</button>
+<main class="app-main">
+  <!-- VIEW 1: HOME -->
+  <section id="view-home" class="app-view">
+    <div class="mode-bar">
+      <button type="button" id="tabGrp-X01" class="mode-btn is-active" onclick="app.setGroup('X01')">X01</button>
+      <button type="button" id="tabGrp-CRICKET" class="mode-btn" onclick="app.setGroup('CRICKET')">Cricket</button>
+      <button type="button" id="tabGrp-OTHER" class="mode-btn" onclick="app.setGroup('OTHER')">Autres jeux</button>
     </div>
-    <div id="homeConfigGrid" class="config-grid"></div>
-    <button type="button" class="btn-start" onclick="startGame()">DÉMARRER LA PARTIE</button>
-    <div class="card">
-      <div class="players-toolbar">
-        <label class="checkbox-row">
-          <input type="checkbox" id="randomCheck" onchange="toggleRandom(this.checked)">
-          <span>Ordre aléatoire</span>
+
+    <div id="modeConfigContainer"></div>
+
+    <button type="button" class="cta-start" onclick="app.startMatch()">Démarrer la partie</button>
+
+    <div class="panel">
+      <div class="flex-between" style="margin-bottom:10px;">
+        <label class="flex-row" style="font-size:14px;font-weight:700;cursor:pointer;">
+          <input type="checkbox" id="chkShufflePlayers" onchange="app.toggleShuffle(this.checked)" style="width:18px;height:18px;">
+          <span>Tirage au sort de l'ordre</span>
         </label>
-        <div class="row-gap">
-          <button type="button" class="btn btn-sm" onclick="addBot()">+ Bot</button>
-          <button type="button" class="btn btn-sm btn-primary" onclick="openPicker()">+ Ajouter</button>
-        </div>
+        <button type="button" class="btn btn-sm btn-primary" onclick="app.openParticipantModal()">+ Joueur / Bot</button>
       </div>
-      <div class="section-label">Joueurs sélectionnés</div>
-      <div id="homeSelectedPlayers" class="selected-list"></div>
+
+      <div class="panel-label">Participants (<span id="selectedCount">2</span>)</div>
+      <div id="selectedPlayersBox"></div>
     </div>
   </section>
 
-  <section id="tab-game" class="tab-panel" style="display:none;">
-    <div class="card">
-      <div class="row-gap" style="justify-content:space-between;">
+  <!-- VIEW 2: LIVE MATCH -->
+  <section id="view-game" class="app-view" style="display:none;">
+    <div class="panel" style="padding:11px 14px;">
+      <div class="flex-between">
         <div>
-          <div id="gameTitle" style="font-weight:800;font-size:16px;">Partie</div>
-          <div id="gameInfo" class="muted">En cours</div>
+          <div id="liveModeLabel" style="font-weight:900;font-size:15px;">X01 501</div>
+          <div id="liveStatusLabel" class="muted">Partie en cours</div>
         </div>
-        <button type="button" class="btn btn-sm btn-danger" onclick="quitGame()">Terminer / Quitter</button>
+        <div class="flex-row">
+          <button type="button" class="btn btn-sm" id="btnInputMode" onclick="app.toggleInputSurface()">Cible SVG</button>
+          <button type="button" class="btn btn-sm btn-danger" onclick="app.quitMatch()">Quitter</button>
+        </div>
       </div>
     </div>
-    <div id="gameBoard" class="players-board"></div>
-    <div id="modeExtraBox"></div>
-    <div class="card">
-      <div class="mult-row">
-        <button type="button" id="m1" class="mult-btn active" onclick="setMult(1)">Simple (x1)</button>
-        <button type="button" id="m2" class="mult-btn" onclick="setMult(2)">Double (x2)</button>
-        <button type="button" id="m3" class="mult-btn" onclick="setMult(3)">Triple (x3)</button>
+
+    <div id="liveScoreboard" class="score-grid"></div>
+    <div id="liveExtraBoard"></div>
+
+    <div class="panel">
+      <div id="keypadSurface">
+        <div class="mult-row">
+          <button type="button" id="multKey1" class="mult-key m1" onclick="app.setMult(1)">Simple (x1)</button>
+          <button type="button" id="multKey2" class="mult-key" onclick="app.setMult(2)">Double (x2)</button>
+          <button type="button" id="multKey3" class="mult-key" onclick="app.setMult(3)">Triple (x3)</button>
+        </div>
+        <div id="segmentKeypad" class="seg-pad"></div>
       </div>
-      <div id="numpad" class="numpad"></div>
-      <div class="action-row">
-        <button type="button" class="btn" onclick="undoMove()">Annuler</button>
-        <button type="button" class="btn" onclick="hitSegment(0)">Manqué (0)</button>
-        <button type="button" class="btn btn-primary" onclick="nextTurn()">Joueur suiv.</button>
+
+      <div id="svgSurface" class="svg-stage" style="display:none;">
+        <svg id="dartboardSvg" viewBox="-220 -220 440 440" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="muted" style="font-size:11px;margin-top:4px;">Touche un segment sur la cible</div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="btn" onclick="app.undoLastStep()">↩ Annuler</button>
+        <button type="button" class="btn" onclick="app.throwDart(0, 1)">Manqué (0)</button>
+        <button type="button" class="btn btn-primary" onclick="app.nextTurn()">Tour suivant ➔</button>
       </div>
     </div>
   </section>
 
-  <section id="tab-players" class="tab-panel" style="display:none;">
-    <div class="card">
-      <div class="section-label">Nouveau joueur</div>
-      <div class="row-gap">
-        <input type="text" id="rosterInput" placeholder="Nom du joueur" style="flex:1;">
-        <button type="button" class="btn btn-primary" onclick="addRoster()">Ajouter</button>
+  <!-- VIEW 3: ROSTER -->
+  <section id="view-players" class="app-view" style="display:none;">
+    <div class="panel">
+      <div class="panel-label">Ajouter un joueur au carnet</div>
+      <div class="flex-row">
+        <input type="text" id="rosterInputName" placeholder="Nom du joueur" style="flex:1;">
+        <button type="button" class="btn btn-primary" onclick="app.addToRoster()">Ajouter</button>
       </div>
     </div>
-    <div class="card">
-      <div class="section-label">Carnet des joueurs</div>
-      <div id="rosterList" class="selected-list"></div>
+
+    <div class="panel">
+      <div class="panel-label">Joueurs enregistrés</div>
+      <div id="rosterListBox"></div>
     </div>
   </section>
 
-  <section id="tab-stats" class="tab-panel" style="display:none;">
-    <div class="card">
-      <div class="section-label">Statistiques détaillées (Moy. 3 flèches &amp; Premiers 9 darts)</div>
-      <div id="statsBox" class="muted">Aucune partie terminée pour le moment.</div>
+  <!-- VIEW 4: STATS -->
+  <section id="view-stats" class="app-view" style="display:none;">
+    <div class="panel">
+      <div class="flex-between">
+        <div class="panel-label" style="margin:0;">Statistiques joueurs</div>
+        <button type="button" class="btn btn-sm" onclick="app.exportJson()">Exporter JSON</button>
+      </div>
+      <div id="statsListBox" class="mt-12"></div>
     </div>
   </section>
 
-  <section id="tab-history" class="tab-panel" style="display:none;">
-    <div class="card">
-      <div class="section-label">Modes disponibles</div>
-      <div id="allModesBox" class="other-grid" style="margin-bottom:14px;"></div>
-      <div class="section-label">Historique des parties</div>
-      <div id="historyBox" class="muted">Aucune partie enregistrée.</div>
-    </div>
-  </section>
-
-  <section id="tab-settings" class="tab-panel" style="display:none;">
-    <div class="card">
-      <div class="section-label">Identité &amp; PWA</div>
-      <label class="muted">Nom</label>
-      <input type="text" id="setTitle" class="mt-1">
-      <label class="muted mt-2" style="display:block;">Sous-titre</label>
-      <input type="text" id="setSub" class="mt-1">
-      <label class="muted mt-2" style="display:block;">Logo</label>
-      <div class="row-gap mt-1">
-        <div id="setLogo" class="brand-logo">SL</div>
-        <button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById('logoFile').click()">Choisir</button>
-        <input type="file" id="logoFile" accept="image/*" style="display:none;">
-      </div>
-      <button type="button" class="btn btn-primary mt-2" onclick="saveBrand()">Enregistrer</button>
-    </div>
-    <div class="card">
-      <div class="section-label">Règles &amp; Options</div>
-      <div class="switch-row">
-        <span>Annonce vocale FR</span>
-        <input type="checkbox" id="voiceCheck" onchange="savePrefs()">
-      </div>
-      <div class="switch-row">
-        <span>Killer autokill</span>
-        <input type="checkbox" id="autokillCheck" onchange="savePrefs()">
-      </div>
-      <div class="switch-row">
-        <span>Afficher le badge PWA</span>
-        <input type="checkbox" id="tvBadgeCheck" onchange="savePrefs()">
-      </div>
-    </div>
-    <div class="card">
-      <div class="section-label">Maintenance</div>
-      <button type="button" class="btn btn-danger" onclick="resetAppData()">Réinitialiser les données locales</button>
-    </div>
-  </section>
-</main>
-
-<nav class="bottom-nav">
-  <button type="button" id="nav-home" class="nav-item active" onclick="showTab('home')"><span>🏠</span><span>Accueil</span></button>
-  <button type="button" id="nav-players" class="nav-item" onclick="showTab('players')"><span>👥</span><span>Joueurs</span></button>
-  <button type="button" id="nav-stats" class="nav-item" onclick="showTab('stats')"><span>📊</span><span>Stats</span></button>
-  <button type="button" id="nav-history" class="nav-item" onclick="showTab('history')"><span>🕒</span><span>Historique</span></button>
-  <button type="button" id="nav-settings" class="nav-item" onclick="showTab('settings')"><span>⚙️</span><span>Réglages</span></button>
-</nav>
-
-<script>
-(function() {
-  var KEY = 'slip_darts_pwa_v1';
-  var MODES = {
-    CRICKET: 'Cricket',
-    KILLER: 'Killer',
-    SHANGHAI: 'Shanghai',
-    BOBS27: "Bob's 27"
-  };
-  var MODE_KEYS = ['CRICKET', 'KILLER', 'SHANGHAI', 'BOBS27'];
-  var PTS_LIST = ['301', '501', '701'];
-  var IN_MODES = ['Straight In', 'Double In'];
-  var OUT_MODES = ['Straight Out', 'Double Out', 'Master Out'];
-  var CRICKET_NUMS = [15, 16, 17, 18, 19, 20, 25];
-
-  function defaultState() {
-    return {
-      brand: { title: 'S.L.I.P.', subtitle: 'PWA Fléchettes', logo: '' },
-      prefs: { voice: true, autokill: false, showTvBadge: true },
-      cfg: {
-        group: 'X01',
-        pts: '501',
-        doubleIn: false,
-        outMode: 'Double Out',
-        other: 'KILLER',
-        random: false,
-        players: [
-          { name: 'Joueur 1', bot: false },
-          { name: 'Joueur 2', bot: false }
-        ]
-      },
-      roster: [{ name: 'Joueur 1' }, { name: 'Joueur 2' }],
-      history: [],
-      stats: {},
-      match: null
-    };
-  }
-
-  var state = defaultState();
-  try {
-    var raw = (typeof window !== 'undefined' && window.localStorage) ? window.localStorage.getItem(KEY) : null;
-    var saved = raw ? JSON.parse(raw) : null;
-    if (saved && typeof saved === 'object') {
-      state.brand = Object.assign(state.brand, saved.brand || {});
-      state.prefs = Object.assign(state.prefs, saved.prefs || {});
-      state.cfg = Object.assign(state.cfg, saved.cfg || {});
-      if (!Array.isArray(state.cfg.players) || !state.cfg.players.length) {
-        state.cfg.players = [{ name: 'Joueur 1', bot: false }, { name: 'Joueur 2', bot: false }];
-      }
-      if (Array.isArray(saved.roster) && saved.roster.length) state.roster = saved.roster;
-      if (Array.isArray(saved.history)) state.history = saved.history;
-      if (saved.stats && typeof saved.stats === 'object') state.stats = saved.stats;
-    }
-  } catch (e) {}
-
-  var mult = 1;
-
-  function persist() {
-    try {
-      if (typeof window !== 'undefined' && window.localStorage) {
-        window.localStorage.setItem(KEY, JSON.stringify(state));
-      }
-    } catch (e) {}
-  }
-
-  function say(t) {
-    if (!state.prefs.voice || !t) return;
-    try {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(String(t));
-        u.lang = 'fr-FR';
-        window.speechSynthesis.speak(u);
-      }
-    } catch (e) {}
-  }
-
-  function initPwa() {
-    try {
-      if (typeof document === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined') return;
-      var manifest = {
-        name: state.brand.title || 'SLIP-Darts',
-        short_name: 'SLIP-Darts',
-        display: 'standalone',
-        background_color: '#0b101b',
-        theme_color: '#0b101b',
-        start_url: './'
-      };
-      var mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-      var mLink = document.createElement('link');
-      mLink.rel = 'manifest';
-      mLink.href = URL.createObjectURL(mBlob);
-      document.head.appendChild(mLink);
-      if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
-        var swCode = "self.addEventListener('install',e=>{self.skipWaiting();});self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));});";
-        var swBlob = new Blob([swCode], { type: 'application/javascript' });
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(function() {});
-      }
-    } catch (e) {}
-  }
-
-  window.showTab = function(name) {
-    var panels = document.querySelectorAll('.tab-panel');
-    for (var i = 0; i < panels.length; i++) panels[i].style.display = 'none';
-    var navs = document.querySelectorAll('.nav-item');
-    for (var j = 0; j < navs.length; j++) navs[j].classList.remove('active');
-    var p = document.getElementById('tab-' + name);
-    if (p) p.style.display = '';
-    var n = document.getElementById('nav-' + name);
-    if (n) n.classList.add('active');
-    if (name === 'players') renderRoster();
-    if (name === 'stats') renderStats();
-    if (name === 'history') renderHistory();
-    if (name === 'settings') syncSettings();
-  };
-
-  window.setGroup = function(g) {
-    state.cfg.group = g;
-    persist(); renderHome();
-  };
-  window.cyclePts = function() {
-    state.cfg.pts = PTS_LIST[(PTS_LIST.indexOf(state.cfg.pts) + 1) % PTS_LIST.length];
-    persist(); renderHome();
-  };
-  window.cycleDoubleIn = function() {
-    state.cfg.doubleIn = !state.cfg.doubleIn;
-    persist(); renderHome();
-  };
-  window.cycleOutMode = function() {
-    var idx = OUT_MODES.indexOf(state.cfg.outMode);
-    state.cfg.outMode = OUT_MODES[(idx + 1) % OUT_MODES.length];
-    persist(); renderHome();
-  };
-  window.pickOther = function(k) {
-    state.cfg.group = 'OTHER';
-    state.cfg.other = k;
-    persist(); renderHome();
-  };
-
-  function renderHome() {
-    document.getElementById('btn-X01').classList.toggle('active', state.cfg.group === 'X01');
-    document.getElementById('btn-CRICKET').classList.toggle('active', state.cfg.group === 'CRICKET');
-    document.getElementById('btn-OTHER').classList.toggle('active', state.cfg.group === 'OTHER');
-
-    var grid = document.getElementById('homeConfigGrid');
-    if (state.cfg.group === 'X01') {
-      grid.innerHTML =
-        '<div class="config-box"><div class="config-box-title">Points</div><button type="button" class="config-val-btn" onclick="cyclePts()">' + state.cfg.pts + '</button></div>' +
-        '<div class="config-box"><div class="config-box-title">Entrée</div><button type="button" class="config-val-btn alt" onclick="cycleDoubleIn()">' + (state.cfg.doubleIn ? 'Double In' : 'Straight In') + '</button></div>' +
-        '<div class="config-box" style="grid-column:span 2;"><div class="config-box-title">Sortie</div><button type="button" class="config-val-btn" onclick="cycleOutMode()">' + state.cfg.outMode + '</button></div>';
-    } else if (state.cfg.group === 'CRICKET') {
-      grid.innerHTML =
-        '<div class="config-box" style="grid-column:span 2;"><div class="config-box-title">Mode sélectionné</div><button type="button" class="config-val-btn">Cricket Standard (15-20 + BULL)</button></div>';
-    } else {
-      var btns = MODE_KEYS.map(function(k) {
-        return '<button type="button" class="other-btn ' + (state.cfg.other === k ? 'active' : '') + '" onclick="pickOther('' + k + '')">' + MODES[k] + '</button>';
-      }).join('');
-      grid.innerHTML =
-        '<div class="config-box" style="grid-column:span 2;text-align:left;">' +
-        '<div class="config-box-title" style="text-align:center;">Autres jeux — ' + MODES[state.cfg.other] + '</div>' +
-        '<div class="other-grid">' + btns + '</div></div>';
-    }
-
-    document.getElementById('randomCheck').checked = !!state.cfg.random;
-    document.getElementById('homeSelectedPlayers').innerHTML = state.cfg.players.map(function(p, idx) {
-      return '<div class="selected-item"><span>' + p.name + (p.bot ? ' <span class="badge">BOT</span>' : '') + '</span>' +
-        '<button type="button" class="btn btn-sm btn-danger" onclick="delSelected(' + idx + ')">✕</button></div>';
-    }).join('');
-  }
-
-  window.toggleRandom = function(v) { state.cfg.random = !!v; persist(); };
-  window.addBot = function() {
-    var n = state.cfg.players.filter(function(p) { return p.bot; }).length + 1;
-    state.cfg.players.push({ name: 'Bot ' + n, bot: true });
-    persist(); renderHome();
-  };
-  window.delSelected = function(i) {
-    state.cfg.players.splice(i, 1);
-    persist(); renderHome();
-  };
-
-  window.openPicker = function() {
-    document.getElementById('pickerList').innerHTML = state.roster.map(function(r, i) {
-      return '<div class="selected-item"><span>' + r.name + '</span>' +
-        '<button type="button" class="btn btn-sm btn-primary" onclick="chooseRoster(' + i + ')">Choisir</button></div>';
-    }).join('');
-    document.getElementById('playerPickerModal').classList.add('open');
-  };
-  window.closePicker = function() { document.getElementById('playerPickerModal').classList.remove('open'); };
-  window.chooseRoster = function(i) {
-    var r = state.roster[i];
-    if (r) { state.cfg.players.push({ name: r.name, bot: false }); persist(); renderHome(); }
-    closePicker();
-  };
-  window.addNewFromPicker = function() {
-    var v = (document.getElementById('pickerInput').value || '').trim();
-    if (!v) return;
-    state.roster.push({ name: v });
-    state.cfg.players.push({ name: v, bot: false });
-    document.getElementById('pickerInput').value = '';
-    persist(); renderHome(); closePicker();
-  };
-
-  function resolveModeKey() {
-    if (state.cfg.group === 'X01') return 'X01';
-    if (state.cfg.group === 'CRICKET') return 'CRICKET';
-    return state.cfg.other || 'KILLER';
-  }
-
-  window.startGame = function() {
-    var list = state.cfg.players.slice();
-    if (!list.length) list = [{ name: 'Joueur 1', bot: false }];
-    if (state.cfg.random) {
-      for (var i = list.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var t = list[i]; list[i] = list[j]; list[j] = t;
-      }
-    }
-    var modeKey = resolveModeKey();
-    var startScore = 0;
-    if (modeKey === 'X01') startScore = parseInt(state.cfg.pts, 10) || 501;
-    else if (modeKey === 'BOBS27') startScore = 27;
-
-    var assignedNums = [15, 16, 17, 18, 19, 20];
-    state.match = {
-      modeKey: modeKey,
-      modeLabel: modeKey === 'X01' ? ('X01 ' + startScore + ' (' + (state.cfg.doubleIn ? 'DI / ' : '') + state.cfg.outMode + ')') : MODES[modeKey],
-      doubleIn: !!state.cfg.doubleIn,
-      outMode: state.cfg.outMode,
-      round: 1,
-      turn: 0,
-      darts: 0,
-      last: 'Partie lancée',
-      stack: [],
-      players: list.map(function(p, idx) {
-        var marks = {};
-        CRICKET_NUMS.forEach(function(n) { marks[n] = 0; });
-        return {
-          name: p.name,
-          score: startScore,
-          entered: modeKey !== 'X01' || !state.cfg.doubleIn,
-          target: assignedNums[idx % assignedNums.length],
-          killerMarks: 0,
-          isKiller: false,
-          alive: true,
-          marks: marks,
-          dartsCount: 0,
-          ptsScored: 0,
-          first9Darts: 0,
-          first9Pts: 0
-        };
-      })
-    };
-    mult = 1;
-    persist();
-    var panels = document.querySelectorAll('.tab-panel');
-    for (var k = 0; k < panels.length; k++) panels[k].style.display = 'none';
-    document.getElementById('tab-game').style.display = '';
-    var padHtml = '';
-    for (var s = 1; s <= 20; s++) padHtml += '<button type="button" class="num-btn" onclick="hitSegment(' + s + ')">' + s + '</button>';
-    padHtml += '<button type="button" class="num-btn" onclick="hitSegment(25)">BULL</button>';
-    document.getElementById('numpad').innerHTML = padHtml;
-    renderGame();
-  };
-
-  function finishMatch(match, winnerName) {
-    if (!match || match._done) return;
-    match._done = true;
-    state.history.unshift({
-      mode: match.modeLabel,
-      winner: winnerName || '—',
-      date: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
-    });
-    for (var i = 0; i < match.players.length; i++) {
-      var pl = match.players[i];
-      if (!state.stats[pl.name]) {
-        state.stats[pl.name] = { games: 0, wins: 0, darts: 0, pts: 0, f9Darts: 0, f9Pts: 0 };
-      }
-      var st = state.stats[pl.name];
-      st.games += 1;
-      if (pl.name === winnerName) st.wins += 1;
-      st.darts += (pl.dartsCount || 0);
-      st.pts += (pl.ptsScored || 0);
-      st.f9Darts += (pl.first9Darts || 0);
-      st.f9Pts += (pl.first9Pts || 0);
-    }
-    state.match = null;
-    persist();
-    window.showTab('stats');
-  }
-
-  window.quitGame = function() {
-    if (state.match) finishMatch(state.match, '—');
-    else window.showTab('home');
-  };
-
-  window.setMult = function(m) {
-    mult = m;
-    document.getElementById('m1').classList.toggle('active', m === 1);
-    document.getElementById('m2').classList.toggle('active', m === 2);
-    document.getElementById('m3').classList.toggle('active', m === 3);
-  };
-
-  function addDartStats(p, scoredPts) {
-    p.dartsCount = (p.dartsCount || 0) + 1;
-    p.ptsScored = (p.ptsScored || 0) + Math.max(0, scoredPts);
-    if (p.dartsCount <= 9) {
-      p.first9Darts = (p.first9Darts || 0) + 1;
-      p.first9Pts = (p.first9Pts || 0) + Math.max(0, scoredPts);
-    }
-  }
-
-  function advanceDart(m) {
-    m.darts += 1;
-    if (m.darts >= 3) {
-      m.darts = 0;
-      if (m.modeKey === 'SHANGHAI') {
-        if (m.turn === m.players.length - 1) {
-          if (m.round >= 7) {
-            var best = m.players.slice().sort(function(a, b) { return b.score - a.score; })[0];
-            finishMatch(m, best ? best.name : '—');
-            return true;
-          }
-          m.round += 1;
-        }
-      }
-      var nextTurn = (m.turn + 1) % m.players.length;
-      var guard = 0;
-      while (!m.players[nextTurn].alive && guard < m.players.length) {
-        nextTurn = (nextTurn + 1) % m.players.length;
-        guard += 1;
-      }
-      m.turn = nextTurn;
-    }
-    return false;
-  }
-
-  window.hitSegment = function(seg) {
-    var m = state.match;
-    if (!m) return;
-    m.stack.push(JSON.stringify({
-      players: JSON.parse(JSON.stringify(m.players)),
-      turn: m.turn,
-      darts: m.darts,
-      round: m.round,
-      last: m.last
-    }));
-
-    var p = m.players[m.turn];
-    var useMult = (seg === 25 && mult === 3) ? 2 : mult;
-    var rawPts = seg * useMult;
-
-    if (m.modeKey === 'X01') {
-      if (!p.entered) {
-        addDartStats(p, 0);
-        if (seg > 0 && useMult === 2) {
-          p.entered = true;
-          p.score = Math.max(0, p.score - rawPts);
-          p.ptsScored += rawPts;
-          if (p.first9Darts <= 9) p.first9Pts += rawPts;
-          if (p.score === 0) { finishMatch(m, p.name); return; }
-          m.last = p.name + ' entre en Double (' + rawPts + ') • reste ' + p.score;
-          say(String(p.score));
-        } else {
-          m.last = p.name + ' : Double In requis';
-        }
-        advanceDart(m);
-      } else {
-        var next = p.score - rawPts;
-        var validFinish = false;
-        if (next === 0) {
-          if (m.outMode === 'Straight Out') validFinish = true;
-          else if (m.outMode === 'Double Out') validFinish = (useMult === 2);
-          else if (m.outMode === 'Master Out') validFinish = (useMult === 2 || useMult === 3);
-        }
-        if (next < 0 || (next === 0 && !validFinish) || (m.outMode === 'Double Out' && next === 1)) {
-          addDartStats(p, 0);
-          m.last = p.name + ' : Bust';
-          say('Bust');
-          m.darts = 0;
-          m.turn = (m.turn + 1) % m.players.length;
-        } else {
-          addDartStats(p, rawPts);
-          p.score = next;
-          if (p.score === 0) { finishMatch(m, p.name); return; }
-          m.last = p.name + ' : ' + rawPts + ' (reste ' + p.score + ')';
-          say(String(p.score));
-          advanceDart(m);
-        }
-      }
-    } else if (m.modeKey === 'CRICKET') {
-      addDartStats(p, 0);
-      if (CRICKET_NUMS.indexOf(seg) !== -1) {
-        var cur = p.marks[seg] || 0;
-        var addMarks = useMult;
-        var newMarks = Math.min(3, cur + addMarks);
-        var extra = Math.max(0, cur + addMarks - 3);
-        p.marks[seg] = newMarks;
-        var allClosedByOther = m.players.every(function(other, idx) {
-          return idx === m.turn || (other.marks[seg] || 0) >= 3;
-        });
-        if (newMarks === 3 && extra > 0 && !allClosedByOther) {
-          var bonus = seg * extra;
-          p.score += bonus;
-          p.ptsScored += bonus;
-          if (p.first9Darts <= 9) p.first9Pts += bonus;
-        }
-        var closedAll = CRICKET_NUMS.every(function(n) { return (p.marks[n] || 0) >= 3; });
-        var maxOtherScore = Math.max.apply(null, m.players.filter(function(_, idx) { return idx !== m.turn; }).map(function(o) { return o.score; }));
-        if (closedAll && p.score >= maxOtherScore) {
-          finishMatch(m, p.name);
-          return;
-        }
-        m.last = p.name + ' : ' + (seg === 25 ? 'BULL' : seg) + ' x' + useMult;
-      } else {
-        m.last = p.name + ' : hors cible Cricket';
-      }
-      advanceDart(m);
-    } else if (m.modeKey === 'KILLER') {
-      addDartStats(p, rawPts);
-      if (!p.isKiller) {
-        if (seg === p.target) {
-          p.killerMarks = Math.min(3, p.killerMarks + useMult);
-          if (p.killerMarks >= 3) {
-            p.isKiller = true;
-            m.last = p.name + ' devient KILLER !';
-          } else {
-            m.last = p.name + ' : marque ' + p.killerMarks + '/3 sur ' + p.target;
-          }
-        } else {
-          m.last = p.name + ' : cible ' + p.target;
-        }
-      } else {
-        var victimIdx = -1;
-        for (var vi = 0; vi < m.players.length; vi++) {
-          if (vi !== m.turn && m.players[vi].alive && m.players[vi].target === seg) {
-            victimIdx = vi;
-            break;
-          }
-        }
-        if (victimIdx !== -1) {
-          var v = m.players[victimIdx];
-          v.killerMarks = Math.max(0, v.killerMarks - useMult);
-          if (v.killerMarks === 0) {
-            v.alive = false;
-            m.last = p.name + ' élimine ' + v.name + ' !';
-          } else {
-            m.last = p.name + ' touche ' + v.name + ' (' + v.killerMarks + '/3)';
-          }
-        } else if (seg === p.target && state.prefs.autokill) {
-          p.killerMarks = Math.max(0, p.killerMarks - useMult);
-          if (p.killerMarks === 0) p.alive = false;
-          m.last = p.name + ' : Autokill !';
-        } else {
-          m.last = p.name + ' (Killer) : ' + seg;
-        }
-      }
-      var aliveList = m.players.filter(function(pl) { return pl.alive; });
-      if (aliveList.length === 1) {
-        finishMatch(m, aliveList[0].name);
-        return;
-      }
-      advanceDart(m);
-    } else if (m.modeKey === 'SHANGHAI') {
-      var targetNum = m.round;
-      var hits = (seg === targetNum) ? useMult : 0;
-      var ptsGain = targetNum * hits;
-      addDartStats(p, ptsGain);
-      p.score += ptsGain;
-      if (hits === 1) p._s = true;
-      if (hits === 2) p._d = true;
-      if (hits === 3) p._t = true;
-      if (p._s && p._d && p._t) {
-        finishMatch(m, p.name);
-        return;
-      }
-      m.last = p.name + ' (Tour ' + targetNum + ') : +' + ptsGain;
-      if (advanceDart(m)) return;
-    } else if (m.modeKey === 'BOBS27') {
-      var bTarget = Math.min(25, m.round <= 20 ? m.round : 25);
-      var isDoubleHit = (seg === bTarget && useMult === 2);
-      var delta = isDoubleHit ? (bTarget * 2) : -(bTarget * 2);
-      addDartStats(p, isDoubleHit ? (bTarget * 2) : 0);
-      p.score += delta;
-      if (p.score < 0) {
-        p.alive = false;
-        m.last = p.name + ' éliminé (< 0)';
-      } else {
-        m.last = p.name + ' : ' + (delta >= 0 ? ('+' + delta) : delta) + ' (score ' + p.score + ')';
-      }
-      var stillIn = m.players.filter(function(pl) { return pl.alive; });
-      if (stillIn.length === 1 && m.players.length > 1) {
-        finishMatch(m, stillIn[0].name);
-        return;
-      }
-      advanceDart(m);
-    }
-
-    window.setMult(1);
-    persist();
-    renderGame();
-  };
-
-  window.nextTurn = function() {
-    var m = state.match;
-    if (!m) return;
-    m.darts = 3;
-    advanceDart(m);
-    persist();
-    renderGame();
-  };
-
-  window.undoMove = function() {
-    var m = state.match;
-    if (!m || !m.stack.length) return;
-    var s = JSON.parse(m.stack.pop());
-    m.players = s.players;
-    m.turn = s.turn;
-    m.darts = s.darts;
-    m.round = s.round;
-    m.last = s.last;
-    persist();
-    renderGame();
-  };
-
-  function renderGame() {
-    var m = state.match;
-    if (!m) return;
-    var p = m.players[m.turn];
-    document.getElementById('gameTitle').textContent = m.modeLabel;
-    document.getElementById('gameInfo').textContent = 'Tour : ' + p.name + ' (' + m.darts + '/3) • ' + m.last;
-    document.getElementById('gameBoard').innerHTML = m.players.map(function(pl, idx) {
-      var extra = '';
-      if (m.modeKey === 'KILLER') extra = '<div class="muted">Cible: ' + pl.target + ' • ' + (pl.isKiller ? 'KILLER' : ('Marques: ' + pl.killerMarks + '/3')) + (!pl.alive ? ' • OUT' : '') + '</div>';
-      if (m.modeKey === 'BOBS27' && !pl.alive) extra = '<div class="muted">Éliminé</div>';
-      return '<div class="player-card ' + (idx === m.turn ? 'active' : '') + '"><div>' + pl.name + '</div><div class="player-score">' + pl.score + '</div>' + extra + '</div>';
-    }).join('');
-
-    var extraBox = document.getElementById('modeExtraBox');
-    if (m.modeKey === 'CRICKET') {
-      var headerCells = '<th>Num</th>' + m.players.map(function(pl) { return '<th>' + pl.name + '</th>'; }).join('');
-      var rowsHtml = CRICKET_NUMS.map(function(n) {
-        var tds = m.players.map(function(pl) {
-          var mk = pl.marks[n] || 0;
-          var sym = mk === 0 ? '-' : (mk === 1 ? '/' : (mk === 2 ? 'X' : '⊗'));
-          return '<td>' + sym + '</td>';
-        }).join('');
-        return '<tr><td><strong>' + (n === 25 ? 'BULL' : n) + '</strong></td>' + tds + '</tr>';
-      }).join('');
-      extraBox.innerHTML = '<div class="card"><div class="section-label">Tableau Cricket</div><table><thead><tr>' + headerCells + '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
-    } else {
-      extraBox.innerHTML = '';
-    }
-  }
-
-  window.addRoster = function() {
-    var v = (document.getElementById('rosterInput').value || '').trim();
-    if (!v) return;
-    state.roster.push({ name: v });
-    document.getElementById('rosterInput').value = '';
-    persist(); renderRoster();
-  };
-  window.delRoster = function(i) {
-    state.roster.splice(i, 1);
-    persist(); renderRoster();
-  };
-  function renderRoster() {
-    document.getElementById('rosterList').innerHTML = state.roster.map(function(r, i) {
-      return '<div class="selected-item"><span>' + r.name + '</span><button type="button" class="btn btn-sm btn-danger" onclick="delRoster(' + i + ')">Supprimer</button></div>';
-    }).join('');
-  }
-
-  function renderStats() {
-    var keys = Object.keys(state.stats || {});
-    if (!keys.length) {
-      document.getElementById('statsBox').innerHTML = 'Aucune partie terminée pour le moment.';
-      return;
-    }
-    document.getElementById('statsBox').innerHTML = keys.map(function(name) {
-      var st = state.stats[name];
-      var avg3 = st.darts > 0 ? ((st.pts || 0) / st.darts * 3).toFixed(1) : '0.0';
-      var f9 = st.f9Darts > 0 ? ((st.f9Pts || 0) / st.f9Darts * 3).toFixed(1) : '0.0';
-      return '<div class="selected-item"><div><div>' + name + '</div><div class="muted">Victoires: ' + (st.wins || 0) + '/' + (st.games || 0) + '</div></div><div class="muted" style="text-align:right;">Moy. 3 flèches: <strong>' + avg3 + '</strong><br>Premiers 9 darts: <strong>' + f9 + '</strong></div></div>';
-    }).join('');
-  }
-
-  function renderHistory() {
-    document.getElementById('allModesBox').innerHTML = MODE_KEYS.map(function(k) {
-      return '<button type="button" class="other-btn ' + (state.cfg.other === k ? 'active' : '') + '" onclick="pickOther('' + k + '');showTab('home')">' + MODES[k] + '</button>';
-    }).join('');
-    document.getElementById('historyBox').innerHTML = state.history.length ? state.history.map(function(h) {
-      return '<div class="selected-item"><span>' + h.mode + (h.winner && h.winner !== '—' ? ' — Vainqueur: ' + h.winner : '') + '</span><span class="muted">' + h.date + '</span></div>';
-    }).join('') : 'Aucune partie enregistrée.';
-  }
-
-  function syncSettings() {
-    document.getElementById('setTitle').value = state.brand.title;
-    document.getElementById('setSub').value = state.brand.subtitle;
-    document.getElementById('voiceCheck').checked = !!state.prefs.voice;
-    document.getElementById('autokillCheck').checked = !!state.prefs.autokill;
-    document.getElementById('tvBadgeCheck').checked = state.prefs.showTvBadge !== false;
-  }
-
-  window.saveBrand = function() {
-    state.brand.title = (document.getElementById('setTitle').value || 'S.L.I.P.').trim();
-    state.brand.subtitle = (document.getElementById('setSub').value || '').trim();
-    persist(); applyBrand();
-  };
-  window.savePrefs = function() {
-    state.prefs.voice = !!document.getElementById('voiceCheck').checked;
-    state.prefs.autokill = !!document.getElementById('autokillCheck').checked;
-    state.prefs.showTvBadge = !!document.getElementById('tvBadgeCheck').checked;
-    persist(); applyBrand();
-  };
-  window.resetAppData = function() {
-    try {
-      if (typeof window !== 'undefined' && window.localStorage) window.localStorage.removeItem(KEY);
-    } catch (e) {}
-    state = defaultState();
-    persist(); applyBrand(); renderHome(); syncSettings();
-  };
-
-  document.getElementById('logoFile').addEventListener('change', function(e) {
-    var f = e.target.files && e.target.files[0];
-    if (!f) return;
-    var r = new FileReader();
-    r.onload = function(ev) { state.brand.logo = ev.target.result; persist(); applyBrand(); };
-    r.readAsDataURL(f);
-  });
-
-  function applyBrand() {
-    document.getElementById('topTitle').textContent = state.brand.title;
-    document.getElementById('topSub').textContent = state.brand.subtitle;
-    document.getElementById('statusBadge').style.display = state.prefs.showTvBadge === false ? 'none' : '';
-    var html = state.brand.logo ? '<img src="' + state.brand.logo + '" alt="Logo">' : 'SL';
-    document.getElementById('topLogo').innerHTML = html;
-    document.getElementById('setLogo').innerHTML = html;
-  }
-
-  initPwa();
-  applyBrand();
-  renderHome();
-})();
-</script>
-</body>
-</html>
+  <!-- VIEW 5: HISTORY -->
+  <section id="v
