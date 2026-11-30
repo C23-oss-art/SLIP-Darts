@@ -435,4 +435,504 @@
     document.getElementById('btn-OTHER').classList.toggle('active', state.cfg.group === 'OTHER');
 
     var grid = document.getElementById('homeConfigGrid');
-    if (state.cfg.group === 'X01')
+    if (state.cfg.group === 'X01') {
+      grid.innerHTML =
+        '<div class="config-box"><div class="config-box-title">Points</div><button type="button" class="config-val-btn" onclick="cyclePts()">' + state.cfg.pts + '</button></div>' +
+        '<div class="config-box"><div class="config-box-title">Entrée</div><button type="button" class="config-val-btn alt" onclick="cycleDoubleIn()">' + (state.cfg.doubleIn ? 'Double In' : 'Straight In') + '</button></div>' +
+        '<div class="config-box" style="grid-column:span 2;"><div class="config-box-title">Sortie</div><button type="button" class="config-val-btn" onclick="cycleOutMode()">' + state.cfg.outMode + '</button></div>';
+    } else if (state.cfg.group === 'CRICKET') {
+      grid.innerHTML =
+        '<div class="config-box" style="grid-column:span 2;"><div class="config-box-title">Mode sélectionné</div><button type="button" class="config-val-btn">Cricket Standard (15-20 + BULL)</button></div>';
+    } else {
+      var btns = MODE_KEYS.map(function(k) {
+        return '<button type="button" class="other-btn ' + (state.cfg.other === k ? 'active' : '') + '" onclick="pickOther('' + k + '')">' + MODES[k] + '</button>';
+      }).join('');
+      grid.innerHTML =
+        '<div class="config-box" style="grid-column:span 2;text-align:left;">' +
+        '<div class="config-box-title" style="text-align:center;">Autres jeux — ' + MODES[state.cfg.other] + '</div>' +
+        '<div class="other-grid">' + btns + '</div></div>';
+    }
+
+    document.getElementById('randomCheck').checked = !!state.cfg.random;
+    document.getElementById('homeSelectedPlayers').innerHTML = state.cfg.players.map(function(p, idx) {
+      return '<div class="selected-item"><span>' + p.name + (p.bot ? ' <span class="badge">BOT</span>' : '') + '</span>' +
+        '<button type="button" class="btn btn-sm btn-danger" onclick="delSelected(' + idx + ')">✕</button></div>';
+    }).join('');
+  }
+
+  window.toggleRandom = function(v) { state.cfg.random = !!v; persist(); };
+  window.addBot = function() {
+    var n = state.cfg.players.filter(function(p) { return p.bot; }).length + 1;
+    state.cfg.players.push({ name: 'Bot ' + n, bot: true });
+    persist(); renderHome();
+  };
+  window.delSelected = function(i) {
+    state.cfg.players.splice(i, 1);
+    persist(); renderHome();
+  };
+
+  window.openPicker = function() {
+    document.getElementById('pickerList').innerHTML = state.roster.map(function(r, i) {
+      return '<div class="selected-item"><span>' + r.name + '</span>' +
+        '<button type="button" class="btn btn-sm btn-primary" onclick="chooseRoster(' + i + ')">Choisir</button></div>';
+    }).join('');
+    document.getElementById('playerPickerModal').classList.add('open');
+  };
+  window.closePicker = function() { document.getElementById('playerPickerModal').classList.remove('open'); };
+  window.chooseRoster = function(i) {
+    var r = state.roster[i];
+    if (r) { state.cfg.players.push({ name: r.name, bot: false }); persist(); renderHome(); }
+    closePicker();
+  };
+  window.addNewFromPicker = function() {
+    var v = (document.getElementById('pickerInput').value || '').trim();
+    if (!v) return;
+    state.roster.push({ name: v });
+    state.cfg.players.push({ name: v, bot: false });
+    document.getElementById('pickerInput').value = '';
+    persist(); renderHome(); closePicker();
+  };
+
+  function resolveModeKey() {
+    if (state.cfg.group === 'X01') return 'X01';
+    if (state.cfg.group === 'CRICKET') return 'CRICKET';
+    return state.cfg.other || 'KILLER';
+  }
+
+  window.startGame = function() {
+    var list = state.cfg.players.slice();
+    if (!list.length) list = [{ name: 'Joueur 1', bot: false }];
+    if (state.cfg.random) {
+      for (var i = list.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = list[i]; list[i] = list[j]; list[j] = t;
+      }
+    }
+    var modeKey = resolveModeKey();
+    var startScore = 0;
+    if (modeKey === 'X01') startScore = parseInt(state.cfg.pts, 10) || 501;
+    else if (modeKey === 'BOBS27') startScore = 27;
+
+    var assignedNums = [15, 16, 17, 18, 19, 20];
+    state.match = {
+      modeKey: modeKey,
+      modeLabel: modeKey === 'X01' ? ('X01 ' + startScore + ' (' + (state.cfg.doubleIn ? 'DI / ' : '') + state.cfg.outMode + ')') : MODES[modeKey],
+      doubleIn: !!state.cfg.doubleIn,
+      outMode: state.cfg.outMode,
+      round: 1,
+      turn: 0,
+      darts: 0,
+      last: 'Partie lancée',
+      stack: [],
+      players: list.map(function(p, idx) {
+        var marks = {};
+        CRICKET_NUMS.forEach(function(n) { marks[n] = 0; });
+        return {
+          name: p.name,
+          score: startScore,
+          entered: modeKey !== 'X01' || !state.cfg.doubleIn,
+          target: assignedNums[idx % assignedNums.length],
+          killerMarks: 0,
+          isKiller: false,
+          alive: true,
+          marks: marks,
+          dartsCount: 0,
+          ptsScored: 0,
+          first9Darts: 0,
+          first9Pts: 0
+        };
+      })
+    };
+    mult = 1;
+    persist();
+    var panels = document.querySelectorAll('.tab-panel');
+    for (var k = 0; k < panels.length; k++) panels[k].style.display = 'none';
+    document.getElementById('tab-game').style.display = '';
+    var padHtml = '';
+    for (var s = 1; s <= 20; s++) padHtml += '<button type="button" class="num-btn" onclick="hitSegment(' + s + ')">' + s + '</button>';
+    padHtml += '<button type="button" class="num-btn" onclick="hitSegment(25)">BULL</button>';
+    document.getElementById('numpad').innerHTML = padHtml;
+    renderGame();
+  };
+
+  function finishMatch(match, winnerName) {
+    if (!match || match._done) return;
+    match._done = true;
+    state.history.unshift({
+      mode: match.modeLabel,
+      winner: winnerName || '—',
+      date: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+    });
+    for (var i = 0; i < match.players.length; i++) {
+      var pl = match.players[i];
+      if (!state.stats[pl.name]) {
+        state.stats[pl.name] = { games: 0, wins: 0, darts: 0, pts: 0, f9Darts: 0, f9Pts: 0 };
+      }
+      var st = state.stats[pl.name];
+      st.games += 1;
+      if (pl.name === winnerName) st.wins += 1;
+      st.darts += (pl.dartsCount || 0);
+      st.pts += (pl.ptsScored || 0);
+      st.f9Darts += (pl.first9Darts || 0);
+      st.f9Pts += (pl.first9Pts || 0);
+    }
+    state.match = null;
+    persist();
+    window.showTab('stats');
+  }
+
+  window.quitGame = function() {
+    if (state.match) finishMatch(state.match, '—');
+    else window.showTab('home');
+  };
+
+  window.setMult = function(m) {
+    mult = m;
+    document.getElementById('m1').classList.toggle('active', m === 1);
+    document.getElementById('m2').classList.toggle('active', m === 2);
+    document.getElementById('m3').classList.toggle('active', m === 3);
+  };
+
+  function addDartStats(p, scoredPts) {
+    p.dartsCount = (p.dartsCount || 0) + 1;
+    p.ptsScored = (p.ptsScored || 0) + Math.max(0, scoredPts);
+    if (p.dartsCount <= 9) {
+      p.first9Darts = (p.first9Darts || 0) + 1;
+      p.first9Pts = (p.first9Pts || 0) + Math.max(0, scoredPts);
+    }
+  }
+
+  function advanceDart(m) {
+    m.darts += 1;
+    if (m.darts >= 3) {
+      m.darts = 0;
+      if (m.modeKey === 'SHANGHAI') {
+        if (m.turn === m.players.length - 1) {
+          if (m.round >= 7) {
+            var best = m.players.slice().sort(function(a, b) { return b.score - a.score; })[0];
+            finishMatch(m, best ? best.name : '—');
+            return true;
+          }
+          m.round += 1;
+        }
+      }
+      var nextTurn = (m.turn + 1) % m.players.length;
+      var guard = 0;
+      while (!m.players[nextTurn].alive && guard < m.players.length) {
+        nextTurn = (nextTurn + 1) % m.players.length;
+        guard += 1;
+      }
+      m.turn = nextTurn;
+    }
+    return false;
+  }
+
+  window.hitSegment = function(seg) {
+    var m = state.match;
+    if (!m) return;
+    m.stack.push(JSON.stringify({
+      players: JSON.parse(JSON.stringify(m.players)),
+      turn: m.turn,
+      darts: m.darts,
+      round: m.round,
+      last: m.last
+    }));
+
+    var p = m.players[m.turn];
+    var useMult = (seg === 25 && mult === 3) ? 2 : mult;
+    var rawPts = seg * useMult;
+
+    if (m.modeKey === 'X01') {
+      if (!p.entered) {
+        addDartStats(p, 0);
+        if (seg > 0 && useMult === 2) {
+          p.entered = true;
+          p.score = Math.max(0, p.score - rawPts);
+          p.ptsScored += rawPts;
+          if (p.first9Darts <= 9) p.first9Pts += rawPts;
+          if (p.score === 0) { finishMatch(m, p.name); return; }
+          m.last = p.name + ' entre en Double (' + rawPts + ') • reste ' + p.score;
+          say(String(p.score));
+        } else {
+          m.last = p.name + ' : Double In requis';
+        }
+        advanceDart(m);
+      } else {
+        var next = p.score - rawPts;
+        var validFinish = false;
+        if (next === 0) {
+          if (m.outMode === 'Straight Out') validFinish = true;
+          else if (m.outMode === 'Double Out') validFinish = (useMult === 2);
+          else if (m.outMode === 'Master Out') validFinish = (useMult === 2 || useMult === 3);
+        }
+        if (next < 0 || (next === 0 && !validFinish) || (m.outMode === 'Double Out' && next === 1)) {
+          addDartStats(p, 0);
+          m.last = p.name + ' : Bust';
+          say('Bust');
+          m.darts = 0;
+          m.turn = (m.turn + 1) % m.players.length;
+        } else {
+          addDartStats(p, rawPts);
+          p.score = next;
+          if (p.score === 0) { finishMatch(m, p.name); return; }
+          m.last = p.name + ' : ' + rawPts + ' (reste ' + p.score + ')';
+          say(String(p.score));
+          advanceDart(m);
+        }
+      }
+    } else if (m.modeKey === 'CRICKET') {
+      addDartStats(p, 0);
+      if (CRICKET_NUMS.indexOf(seg) !== -1) {
+        var cur = p.marks[seg] || 0;
+        var addMarks = useMult;
+        var newMarks = Math.min(3, cur + addMarks);
+        var extra = Math.max(0, cur + addMarks - 3);
+        p.marks[seg] = newMarks;
+        var allClosedByOther = m.players.every(function(other, idx) {
+          return idx === m.turn || (other.marks[seg] || 0) >= 3;
+        });
+        if (newMarks === 3 && extra > 0 && !allClosedByOther) {
+          var bonus = seg * extra;
+          p.score += bonus;
+          p.ptsScored += bonus;
+          if (p.first9Darts <= 9) p.first9Pts += bonus;
+        }
+        var closedAll = CRICKET_NUMS.every(function(n) { return (p.marks[n] || 0) >= 3; });
+        var maxOtherScore = Math.max.apply(null, m.players.filter(function(_, idx) { return idx !== m.turn; }).map(function(o) { return o.score; }));
+        if (closedAll && p.score >= maxOtherScore) {
+          finishMatch(m, p.name);
+          return;
+        }
+        m.last = p.name + ' : ' + (seg === 25 ? 'BULL' : seg) + ' x' + useMult;
+      } else {
+        m.last = p.name + ' : hors cible Cricket';
+      }
+      advanceDart(m);
+    } else if (m.modeKey === 'KILLER') {
+      addDartStats(p, rawPts);
+      if (!p.isKiller) {
+        if (seg === p.target) {
+          p.killerMarks = Math.min(3, p.killerMarks + useMult);
+          if (p.killerMarks >= 3) {
+            p.isKiller = true;
+            m.last = p.name + ' devient KILLER !';
+          } else {
+            m.last = p.name + ' : marque ' + p.killerMarks + '/3 sur ' + p.target;
+          }
+        } else {
+          m.last = p.name + ' : cible ' + p.target;
+        }
+      } else {
+        var victimIdx = -1;
+        for (var vi = 0; vi < m.players.length; vi++) {
+          if (vi !== m.turn && m.players[vi].alive && m.players[vi].target === seg) {
+            victimIdx = vi;
+            break;
+          }
+        }
+        if (victimIdx !== -1) {
+          var v = m.players[victimIdx];
+          v.killerMarks = Math.max(0, v.killerMarks - useMult);
+          if (v.killerMarks === 0) {
+            v.alive = false;
+            m.last = p.name + ' élimine ' + v.name + ' !';
+          } else {
+            m.last = p.name + ' touche ' + v.name + ' (' + v.killerMarks + '/3)';
+          }
+        } else if (seg === p.target && state.prefs.autokill) {
+          p.killerMarks = Math.max(0, p.killerMarks - useMult);
+          if (p.killerMarks === 0) p.alive = false;
+          m.last = p.name + ' : Autokill !';
+        } else {
+          m.last = p.name + ' (Killer) : ' + seg;
+        }
+      }
+      var aliveList = m.players.filter(function(pl) { return pl.alive; });
+      if (aliveList.length === 1) {
+        finishMatch(m, aliveList[0].name);
+        return;
+      }
+      advanceDart(m);
+    } else if (m.modeKey === 'SHANGHAI') {
+      var targetNum = m.round;
+      var hits = (seg === targetNum) ? useMult : 0;
+      var ptsGain = targetNum * hits;
+      addDartStats(p, ptsGain);
+      p.score += ptsGain;
+      if (hits === 1) p._s = true;
+      if (hits === 2) p._d = true;
+      if (hits === 3) p._t = true;
+      if (p._s && p._d && p._t) {
+        finishMatch(m, p.name);
+        return;
+      }
+      m.last = p.name + ' (Tour ' + targetNum + ') : +' + ptsGain;
+      if (advanceDart(m)) return;
+    } else if (m.modeKey === 'BOBS27') {
+      var bTarget = Math.min(25, m.round <= 20 ? m.round : 25);
+      var isDoubleHit = (seg === bTarget && useMult === 2);
+      var delta = isDoubleHit ? (bTarget * 2) : -(bTarget * 2);
+      addDartStats(p, isDoubleHit ? (bTarget * 2) : 0);
+      p.score += delta;
+      if (p.score < 0) {
+        p.alive = false;
+        m.last = p.name + ' éliminé (< 0)';
+      } else {
+        m.last = p.name + ' : ' + (delta >= 0 ? ('+' + delta) : delta) + ' (score ' + p.score + ')';
+      }
+      var stillIn = m.players.filter(function(pl) { return pl.alive; });
+      if (stillIn.length === 1 && m.players.length > 1) {
+        finishMatch(m, stillIn[0].name);
+        return;
+      }
+      advanceDart(m);
+    }
+
+    window.setMult(1);
+    persist();
+    renderGame();
+  };
+
+  window.nextTurn = function() {
+    var m = state.match;
+    if (!m) return;
+    m.darts = 3;
+    advanceDart(m);
+    persist();
+    renderGame();
+  };
+
+  window.undoMove = function() {
+    var m = state.match;
+    if (!m || !m.stack.length) return;
+    var s = JSON.parse(m.stack.pop());
+    m.players = s.players;
+    m.turn = s.turn;
+    m.darts = s.darts;
+    m.round = s.round;
+    m.last = s.last;
+    persist();
+    renderGame();
+  };
+
+  function renderGame() {
+    var m = state.match;
+    if (!m) return;
+    var p = m.players[m.turn];
+    document.getElementById('gameTitle').textContent = m.modeLabel;
+    document.getElementById('gameInfo').textContent = 'Tour : ' + p.name + ' (' + m.darts + '/3) • ' + m.last;
+    document.getElementById('gameBoard').innerHTML = m.players.map(function(pl, idx) {
+      var extra = '';
+      if (m.modeKey === 'KILLER') extra = '<div class="muted">Cible: ' + pl.target + ' • ' + (pl.isKiller ? 'KILLER' : ('Marques: ' + pl.killerMarks + '/3')) + (!pl.alive ? ' • OUT' : '') + '</div>';
+      if (m.modeKey === 'BOBS27' && !pl.alive) extra = '<div class="muted">Éliminé</div>';
+      return '<div class="player-card ' + (idx === m.turn ? 'active' : '') + '"><div>' + pl.name + '</div><div class="player-score">' + pl.score + '</div>' + extra + '</div>';
+    }).join('');
+
+    var extraBox = document.getElementById('modeExtraBox');
+    if (m.modeKey === 'CRICKET') {
+      var headerCells = '<th>Num</th>' + m.players.map(function(pl) { return '<th>' + pl.name + '</th>'; }).join('');
+      var rowsHtml = CRICKET_NUMS.map(function(n) {
+        var tds = m.players.map(function(pl) {
+          var mk = pl.marks[n] || 0;
+          var sym = mk === 0 ? '-' : (mk === 1 ? '/' : (mk === 2 ? 'X' : '⊗'));
+          return '<td>' + sym + '</td>';
+        }).join('');
+        return '<tr><td><strong>' + (n === 25 ? 'BULL' : n) + '</strong></td>' + tds + '</tr>';
+      }).join('');
+      extraBox.innerHTML = '<div class="card"><div class="section-label">Tableau Cricket</div><table><thead><tr>' + headerCells + '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
+    } else {
+      extraBox.innerHTML = '';
+    }
+  }
+
+  window.addRoster = function() {
+    var v = (document.getElementById('rosterInput').value || '').trim();
+    if (!v) return;
+    state.roster.push({ name: v });
+    document.getElementById('rosterInput').value = '';
+    persist(); renderRoster();
+  };
+  window.delRoster = function(i) {
+    state.roster.splice(i, 1);
+    persist(); renderRoster();
+  };
+  function renderRoster() {
+    document.getElementById('rosterList').innerHTML = state.roster.map(function(r, i) {
+      return '<div class="selected-item"><span>' + r.name + '</span><button type="button" class="btn btn-sm btn-danger" onclick="delRoster(' + i + ')">Supprimer</button></div>';
+    }).join('');
+  }
+
+  function renderStats() {
+    var keys = Object.keys(state.stats || {});
+    if (!keys.length) {
+      document.getElementById('statsBox').innerHTML = 'Aucune partie terminée pour le moment.';
+      return;
+    }
+    document.getElementById('statsBox').innerHTML = keys.map(function(name) {
+      var st = state.stats[name];
+      var avg3 = st.darts > 0 ? ((st.pts || 0) / st.darts * 3).toFixed(1) : '0.0';
+      var f9 = st.f9Darts > 0 ? ((st.f9Pts || 0) / st.f9Darts * 3).toFixed(1) : '0.0';
+      return '<div class="selected-item"><div><div>' + name + '</div><div class="muted">Victoires: ' + (st.wins || 0) + '/' + (st.games || 0) + '</div></div><div class="muted" style="text-align:right;">Moy. 3 flèches: <strong>' + avg3 + '</strong><br>Premiers 9 darts: <strong>' + f9 + '</strong></div></div>';
+    }).join('');
+  }
+
+  function renderHistory() {
+    document.getElementById('allModesBox').innerHTML = MODE_KEYS.map(function(k) {
+      return '<button type="button" class="other-btn ' + (state.cfg.other === k ? 'active' : '') + '" onclick="pickOther('' + k + '');showTab('home')">' + MODES[k] + '</button>';
+    }).join('');
+    document.getElementById('historyBox').innerHTML = state.history.length ? state.history.map(function(h) {
+      return '<div class="selected-item"><span>' + h.mode + (h.winner && h.winner !== '—' ? ' — Vainqueur: ' + h.winner : '') + '</span><span class="muted">' + h.date + '</span></div>';
+    }).join('') : 'Aucune partie enregistrée.';
+  }
+
+  function syncSettings() {
+    document.getElementById('setTitle').value = state.brand.title;
+    document.getElementById('setSub').value = state.brand.subtitle;
+    document.getElementById('voiceCheck').checked = !!state.prefs.voice;
+    document.getElementById('autokillCheck').checked = !!state.prefs.autokill;
+    document.getElementById('tvBadgeCheck').checked = state.prefs.showTvBadge !== false;
+  }
+
+  window.saveBrand = function() {
+    state.brand.title = (document.getElementById('setTitle').value || 'S.L.I.P.').trim();
+    state.brand.subtitle = (document.getElementById('setSub').value || '').trim();
+    persist(); applyBrand();
+  };
+  window.savePrefs = function() {
+    state.prefs.voice = !!document.getElementById('voiceCheck').checked;
+    state.prefs.autokill = !!document.getElementById('autokillCheck').checked;
+    state.prefs.showTvBadge = !!document.getElementById('tvBadgeCheck').checked;
+    persist(); applyBrand();
+  };
+  window.resetAppData = function() {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) window.localStorage.removeItem(KEY);
+    } catch (e) {}
+    state = defaultState();
+    persist(); applyBrand(); renderHome(); syncSettings();
+  };
+
+  document.getElementById('logoFile').addEventListener('change', function(e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function(ev) { state.brand.logo = ev.target.result; persist(); applyBrand(); };
+    r.readAsDataURL(f);
+  });
+
+  function applyBrand() {
+    document.getElementById('topTitle').textContent = state.brand.title;
+    document.getElementById('topSub').textContent = state.brand.subtitle;
+    document.getElementById('statusBadge').style.display = state.prefs.showTvBadge === false ? 'none' : '';
+    var html = state.brand.logo ? '<img src="' + state.brand.logo + '" alt="Logo">' : 'SL';
+    document.getElementById('topLogo').innerHTML = html;
+    document.getElementById('setLogo').innerHTML = html;
+  }
+
+  initPwa();
+  applyBrand();
+  renderHome();
+})();
+</script>
+</body>
+</html>
