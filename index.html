@@ -14,7 +14,6 @@
     --accent: #2563eb;
     --accent-2: #eab308;
     --border: rgba(148, 163, 184, 0.24);
-    --radius: 12px;
   }
   * {
     box-sizing: border-box;
@@ -110,7 +109,7 @@
   .mt-1 { margin-top: 8px; }
   .mt-2 { margin-top: 14px; }
   .muted { color: var(--muted); font-size: 13px; }
-  input[type="text"], select {
+  input[type="text"] {
     background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
     border-radius: 9px; padding: 10px 12px; font-size: 14px; width: 100%;
   }
@@ -176,9 +175,9 @@
 <main class="container">
   <section id="tab-home" class="tab-panel">
     <div class="mode-tabs">
-      <button type="button" id="btn-X01" class="mode-pill active" onclick="setGroup('X01')">X01</button>
-      <button type="button" id="btn-CRICKET" class="mode-pill" onclick="setGroup('CRICKET')">Cricket</button>
-      <button type="button" id="btn-OTHER" class="mode-pill" onclick="setGroup('OTHER')">Autres jeux</button>
+      <button type="button" id="btn-X01" class="mode-pill active" onclick="setGroup(&quot;X01&quot;)">X01</button>
+      <button type="button" id="btn-CRICKET" class="mode-pill" onclick="setGroup(&quot;CRICKET&quot;)">Cricket</button>
+      <button type="button" id="btn-OTHER" class="mode-pill" onclick="setGroup(&quot;OTHER&quot;)">Autres jeux</button>
     </div>
     <div id="homeConfigGrid" class="config-grid"></div>
     <button type="button" class="btn-start" onclick="startGame()">DÉBUT</button>
@@ -264,7 +263,7 @@
       <label class="muted mt-2" style="display:block;">Logo</label>
       <div class="row-gap mt-1">
         <div id="setLogo" class="brand-logo">SL</div>
-        <button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById('logoFile').click()">Choisir</button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="document.getElementById(&quot;logoFile&quot;).click()">Choisir</button>
         <input type="file" id="logoFile" accept="image/*" style="display:none;">
       </div>
       <button type="button" class="btn btn-primary mt-2" onclick="saveBrand()">Enregistrer</button>
@@ -292,97 +291,105 @@
 </main>
 
 <nav class="bottom-nav">
-  <button type="button" id="nav-home" class="nav-item active" onclick="showTab('home')"><span>🏠</span><span>Début</span></button>
-  <button type="button" id="nav-players" class="nav-item" onclick="showTab('players')"><span>👥</span><span>Joueurs</span></button>
-  <button type="button" id="nav-stats" class="nav-item" onclick="showTab('stats')"><span>📊</span><span>Statistiques</span></button>
-  <button type="button" id="nav-history" class="nav-item" onclick="showTab('history')"><span>🕒</span><span>Tous les jeux</span></button>
-  <button type="button" id="nav-settings" class="nav-item" onclick="showTab('settings')"><span>⚙️</span><span>Réglages</span></button>
+  <button type="button" id="nav-home" class="nav-item active" onclick="showTab(&quot;home&quot;)"><span>🏠</span><span>Début</span></button>
+  <button type="button" id="nav-players" class="nav-item" onclick="showTab(&quot;players&quot;)"><span>👥</span><span>Joueurs</span></button>
+  <button type="button" id="nav-stats" class="nav-item" onclick="showTab(&quot;stats&quot;)"><span>📊</span><span>Statistiques</span></button>
+  <button type="button" id="nav-history" class="nav-item" onclick="showTab(&quot;history&quot;)"><span>🕒</span><span>Tous les jeux</span></button>
+  <button type="button" id="nav-settings" class="nav-item" onclick="showTab(&quot;settings&quot;)"><span>⚙️</span><span>Réglages</span></button>
 </nav>
 
 <script>
 (function() {
-  var KEY = 'slip_darts_v37_state';
+  var KEY = "slip_darts_v39_state";
   var MODES = {
-    KILLER: 'Killer (+3 / -3)',
-    MOULIN: 'Le Moulin',
-    TRESOR: 'Chasse au Trésor',
-    SHANGHAI: 'Shanghai',
+    KILLER: "Killer (+3 / -3)",
+    MOULIN: "Le Moulin",
+    TRESOR: "Chasse au Trésor",
+    SHANGHAI: "Shanghai",
     BOBS27: "Bob's 27",
-    HALVE: 'Halve It',
+    HALVE: "Halve It",
     CLOCK: "Tour de l'horloge",
-    HIGH: 'High Score'
+    HIGH: "High Score"
   };
   var MODE_KEYS = Object.keys(MODES);
-  var PTS_LIST = ['301', '501', '701'];
+  var PTS_LIST = ["301", "501", "701"];
 
   function defaultState() {
     return {
-      brand: { title: 'S.L.I.P.', subtitle: 'Pommiers-Moulons', logo: '' },
+      brand: { title: "S.L.I.P.", subtitle: "Pommiers-Moulons", logo: "" },
       prefs: { voice: true, autokill: false, showTvBadge: true },
       cfg: {
-        group: 'X01',
-        pts: '501',
-        checkout: 'Straight',
+        group: "X01",
+        pts: "501",
+        checkout: "Straight",
         sets: 1,
         legs: 1,
-        other: 'KILLER',
+        other: "KILLER",
         random: false,
         players: [
-          { name: 'Joueur 1', bot: false },
-          { name: 'Joueur 2', bot: false }
+          { name: "Joueur 1", bot: false },
+          { name: "Joueur 2", bot: false }
         ]
       },
-      roster: [{ name: 'Joueur 1' }, { name: 'Joueur 2' }],
+      roster: [{ name: "Joueur 1" }, { name: "Joueur 2" }],
       history: [],
+      stats: {},
       match: null
     };
   }
 
   var state = defaultState();
   try {
-    var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (saved && typeof saved === 'object') {
+    var rawStorage = (typeof window !== "undefined" && window.localStorage) ? window.localStorage.getItem(KEY) : null;
+    var saved = rawStorage ? JSON.parse(rawStorage) : null;
+    if (saved && typeof saved === "object") {
       state.brand = Object.assign(state.brand, saved.brand || {});
       state.prefs = Object.assign(state.prefs, saved.prefs || {});
       state.cfg = Object.assign(state.cfg, saved.cfg || {});
       if (!Array.isArray(state.cfg.players) || !state.cfg.players.length) {
-        state.cfg.players = [{ name: 'Joueur 1', bot: false }, { name: 'Joueur 2', bot: false }];
+        state.cfg.players = [{ name: "Joueur 1", bot: false }, { name: "Joueur 2", bot: false }];
       }
       if (Array.isArray(saved.roster) && saved.roster.length) state.roster = saved.roster;
       if (Array.isArray(saved.history)) state.history = saved.history;
+      if (saved.stats && typeof saved.stats === "object") state.stats = saved.stats;
     }
   } catch (e) {}
 
   var mult = 1;
 
   function persist() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    try {
+      if (typeof window !== "undefined" && window.localStorage) {
+        window.localStorage.setItem(KEY, JSON.stringify(state));
+      }
+    } catch (e) {}
   }
 
   function say(t) {
     if (!state.prefs.voice || !t) return;
     try {
-      if ('speechSynthesis' in window) {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
         var u = new SpeechSynthesisUtterance(String(t));
-        u.lang = 'fr-FR';
+        u.lang = "fr-FR";
         window.speechSynthesis.speak(u);
       }
     } catch (e) {}
   }
 
   window.showTab = function(name) {
-    var panels = document.querySelectorAll('.tab-panel');
-    for (var i = 0; i < panels.length; i++) panels[i].style.display = 'none';
-    var navs = document.querySelectorAll('.nav-item');
-    for (var j = 0; j < navs.length; j++) navs[j].classList.remove('active');
-    var p = document.getElementById('tab-' + name);
-    if (p) p.style.display = '';
-    var n = document.getElementById('nav-' + name);
-    if (n) n.classList.add('active');
-    if (name === 'players') renderRoster();
-    if (name === 'history') renderHistory();
-    if (name === 'settings') syncSettings();
+    var panels = document.querySelectorAll(".tab-panel");
+    for (var i = 0; i < panels.length; i++) panels[i].style.display = "none";
+    var navs = document.querySelectorAll(".nav-item");
+    for (var j = 0; j < navs.length; j++) navs[j].classList.remove("active");
+    var p = document.getElementById("tab-" + name);
+    if (p) p.style.display = "";
+    var n = document.getElementById("nav-" + name);
+    if (n) n.classList.add("active");
+    if (name === "players") renderRoster();
+    if (name === "stats") renderStats();
+    if (name === "history") renderHistory();
+    if (name === "settings") syncSettings();
   };
 
   window.setGroup = function(g) {
@@ -396,7 +403,7 @@
     persist(); renderHome();
   };
   window.cycleCo = function() {
-    state.cfg.checkout = state.cfg.checkout === 'Straight' ? 'Double' : 'Straight';
+    state.cfg.checkout = state.cfg.checkout === "Straight" ? "Double" : "Straight";
     persist(); renderHome();
   };
   window.cycleSets = function() {
@@ -408,35 +415,27 @@
     persist(); renderHome();
   };
   window.pickOther = function(k) {
-    state.cfg.group = 'OTHER';
+    state.cfg.group = "OTHER";
     state.cfg.other = k;
     persist(); renderHome();
   };
 
   function renderHome() {
-    document.getElementById('btn-X01').classList.toggle('active', state.cfg.group === 'X01');
-    document.getElementById('btn-CRICKET').classList.toggle('active', state.cfg.group === 'CRICKET');
-    document.getElementById('btn-OTHER').classList.toggle('active', state.cfg.group === 'OTHER');
+    document.getElementById("btn-X01").classList.toggle("active", state.cfg.group === "X01");
+    document.getElementById("btn-CRICKET").classList.toggle("active", state.cfg.group === "CRICKET");
+    document.getElementById("btn-OTHER").classList.toggle("active", state.cfg.group === "OTHER");
 
-    var grid = document.getElementById('homeConfigGrid');
-    if (state.cfg.group === 'X01') {
+    var grid = document.getElementById("homeConfigGrid");
+    if (state.cfg.group === "X01") {
       grid.innerHTML =
-        '<div class="config-box"><div class="config-box-title">Points</div><button type="button" class="config-val-btn" onclick="cyclePts()">' + state.cfg.pts + '</button></div>' +
-        '<div class="config-box"><div class="config-box-title">Check-Out</div><button type="button" class="config-val-btn ' + (state.cfg.checkout === 'Double' ? 'alt' : '') + '" onclick="cycleCo()">' + state.cfg.checkout + '</button></div>' +
-        '<div class="config-box"><div class="config-box-title">Sets</div><button type="button" class="config-val-btn" onclick="cycleSets()">' + state.cfg.sets + '</button></div>' +
-        '<div class="config-box"><div class="config-box-title">Legs</div><button type="button" class="config-val-btn" onclick="cycleLegs()">' + state.cfg.legs + '</button></div>';
-    } else if (state.cfg.group === 'CRICKET') {
+        "<div class="config-box"><div class="config-box-title">Points</div><button type="button" class="config-val-btn" onclick="cyclePts()">" + state.cfg.pts + "</button></div>" +
+        "<div class="config-box"><div class="config-box-title">Check-Out</div><button type="button" class="config-val-btn " + (state.cfg.checkout === "Double" ? "alt" : "") + "" onclick="cycleCo()">" + state.cfg.checkout + "</button></div>" +
+        "<div class="config-box"><div class="config-box-title">Sets</div><button type="button" class="config-val-btn" onclick="cycleSets()">" + state.cfg.sets + "</button></div>" +
+        "<div class="config-box"><div class="config-box-title">Legs</div><button type="button" class="config-val-btn" onclick="cycleLegs()">" + state.cfg.legs + "</button></div>";
+    } else if (state.cfg.group === "CRICKET") {
       grid.innerHTML =
-        '<div class="config-box"><div class="config-box-title">Mode</div><button type="button" class="config-val-btn">Standard</button></div>' +
-        '<div class="config-box"><div class="config-box-title">Sets</div><button type="button" class="config-val-btn" onclick="cycleSets()">' + state.cfg.sets + '</button></div>';
+        "<div class="config-box"><div class="config-box-title">Mode</div><button type="button" class="config-val-btn">Standard</button></div>" +
+        "<div class="config-box"><div class="config-box-title">Sets</div><button type="button" class="config-val-btn" onclick="cycleSets()">" + state.cfg.sets + "</button></div>";
     } else {
       var btns = MODE_KEYS.map(function(k) {
-        return '<button type="button" class="other-btn ' + (state.cfg.other === k ? 'active' : '') + '" onclick="pickOther('' + k + '')">' + MODES[k] + '</button>';
-      }).join('');
-      grid.innerHTML =
-        '<div class="config-box" style="grid-column:span 2;text-align:left;">' +
-        '<div class="config-box-title" style="text-align:center;">Autres jeux (' + MODE_KEYS.length + ') — ' + MODES[state.cfg.other] + '</div>' +
-        '<div class="other-grid">' + btns + '</div></div>';
-    }
-
-  
+        return "<button type="button" class="other-btn " 
